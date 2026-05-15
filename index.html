@@ -606,48 +606,208 @@
 
 <!-- ATIVIDADES COMPLEMENTARES -->
 <div class="page" id="page-atividades">
+
+  <!-- Painel de progresso geral -->
   <div class="card">
-    <div class="card-body" style="text-align:center;padding:20px">
-      <div class="ac-circle" id="acCircle" style="--pct:0%">
-        <div class="ac-circle-inner">
-          <div class="ac-pct-val" id="acPctVal">0%</div>
-          <div class="ac-pct-lbl">concluído</div>
+    <div class="card-body" style="padding:20px">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <div style="flex:0 0 auto">
+          <div class="ac-circle" id="acCircle" style="--pct:0%;width:100px;height:100px">
+            <div class="ac-circle-inner" style="width:72px;height:72px">
+              <div class="ac-pct-val" id="acPctVal" style="font-size:18px">0%</div>
+              <div class="ac-pct-lbl">concluído</div>
+            </div>
+          </div>
+        </div>
+        <div style="flex:1;min-width:160px">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center">
+            <div style="background:var(--gold-pale);border:1px solid var(--border);border-radius:10px;padding:10px 6px">
+              <div style="font-family:'Playfair Display';font-size:22px;font-weight:700;color:var(--green)" id="acHorasCumpridas">0</div>
+              <div style="font-size:10px;color:var(--ink-soft);margin-top:2px">cumpridas</div>
+            </div>
+            <div style="background:var(--gold-pale);border:1px solid var(--border);border-radius:10px;padding:10px 6px">
+              <div style="font-family:'Playfair Display';font-size:22px;font-weight:700;color:var(--ink)" id="acTotalExigido">235</div>
+              <div style="font-size:10px;color:var(--ink-soft);margin-top:2px">exigidas</div>
+            </div>
+            <div style="background:var(--gold-pale);border:1px solid var(--border);border-radius:10px;padding:10px 6px">
+              <div style="font-family:'Playfair Display';font-size:22px;font-weight:700;color:var(--red)" id="acHorasFaltando">235</div>
+              <div style="font-size:10px;color:var(--ink-soft);margin-top:2px">faltando</div>
+            </div>
+          </div>
+          <!-- Barra de progresso geral -->
+          <div style="margin-top:10px">
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--ink-soft);margin-bottom:4px">
+              <span>Progresso geral</span>
+              <span id="acProgressLabel">0 / 235h</span>
+            </div>
+            <div class="progress-bar-wrap" style="height:10px">
+              <div class="progress-bar-fill" id="acProgressBar" style="width:0%;background:var(--gold)"></div>
+            </div>
+          </div>
+          <!-- Progresso por letra -->
+          <div style="margin-top:8px;font-size:10px;color:var(--ink-soft);display:flex;align-items:center;gap:6px">
+            <span>Letras distintas:</span>
+            <span id="acLetrasCount" style="font-weight:700;color:var(--ink)">0</span>
+            <span>/ mín. 5 exigidas</span>
+            <span id="acLetrasOk" style="display:none;color:var(--green);font-weight:700">✓ OK</span>
+            <span id="acLetrasAlert" style="color:var(--red);font-weight:600"></span>
+          </div>
         </div>
       </div>
-      <div style="display:flex;justify-content:center;gap:16px;font-size:12px">
-        <div><span style="font-family:'Playfair Display';font-size:20px;font-weight:700;color:var(--green)" id="acHorasCumpridas">0</span><br><span style="color:var(--ink-soft)">horas cumpridas</span></div>
-        <div style="width:1px;background:var(--border)"></div>
-        <div><span style="font-family:'Playfair Display';font-size:20px;font-weight:700;color:var(--ink)">235</span><br><span style="color:var(--ink-soft)">horas exigidas</span></div>
-        <div style="width:1px;background:var(--border)"></div>
-        <div><span style="font-family:'Playfair Display';font-size:20px;font-weight:700;color:var(--red)" id="acHorasFaltando">235</span><br><span style="color:var(--ink-soft)">horas faltando</span></div>
+    </div>
+  </div>
+
+  <!-- Alerta regulamento -->
+  <div style="background:#fffbf0;border:1px solid #f5d97a;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:11px;color:#856404;line-height:1.6">
+    <div style="font-weight:700;margin-bottom:4px">📋 Resolução nº 004/2024 — NAC/UnirG</div>
+    <div>• <strong>Matriz 8 (seu curso):</strong> 235 horas obrigatórias &nbsp;|&nbsp; Mín. <strong>5 letras distintas</strong> de atividades</div>
+    <div>• Protocolar no NPJ até <strong>30 dias antes</strong> do final do período letivo</div>
+    <div>• Cada atividade tem limite máximo de carga horária — veja a tabela abaixo</div>
+    <div>• Atividades não podem ser computadas simultaneamente como estágio obrigatório</div>
+  </div>
+
+  <!-- sub-tabs -->
+  <div class="section-pill-row" style="margin-bottom:14px">
+    <button class="section-pill active" id="acTab-registro" onclick="switchACTab('registro')">➕ Registrar</button>
+    <button class="section-pill" id="acTab-minhas" onclick="switchACTab('minhas')">📋 Minhas atividades</button>
+    <button class="section-pill" id="acTab-tabela" onclick="switchACTab('tabela')">📊 Tabela NAC</button>
+    <button class="section-pill" id="acTab-regras" onclick="switchACTab('regras')">ℹ️ Normas</button>
+  </div>
+
+  <!-- SUB-PAGE: REGISTRAR -->
+  <div id="acPage-registro">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Registrar Nova Atividade</span></div>
+      <div class="card-body">
+        <div class="ac-add-form">
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <label style="font-size:10px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.5px">Tipo / Item (Resolução 004/2024)</label>
+            <select id="acGrupo" onchange="updateAcLimit()">
+              <option value="">Selecione o tipo da atividade...</option>
+              <option value="A|60">A — Monitoria de conteúdo jurídico (máx. 60h)</option>
+              <option value="B|60">B — Pesquisas e projetos institucionais (máx. 60h)</option>
+              <option value="C|60">C — Grupos de estudo/pesquisa supervisionados (máx. 60h)</option>
+              <option value="D|60">D — Congressos, oficinas e conferências jurídicas (máx. 60h)</option>
+              <option value="E|60">E — Seminários e palestras jurídicas (máx. 60h)</option>
+              <option value="F|30">F — Representação acadêmica/estudantil (máx. 30h)</option>
+              <option value="G|60">G — Eventos acadêmicos / mostra científica com conteúdo jurídico (máx. 60h)</option>
+              <option value="H|40">H — Participação em júri como ouvinte (máx. 40h)</option>
+              <option value="I|40">I — Participação em Conselho de Sentença – membro (máx. 40h)</option>
+              <option value="J|40">J — Artigos/capítulos publicados em revistas com referência – 20h/artigo (máx. 40h)</option>
+              <option value="K|20">K — Apresentação de trabalhos em eventos científicos – 1h/trabalho (máx. 20h)</option>
+              <option value="L|90">L — Participação em liga acadêmica – membro (máx. 90h)</option>
+              <option value="M|40">M — Concursos culturais, exposições e mostras (máx. 40h)</option>
+              <option value="N|80">N — Estágios jurídicos não obrigatórios (máx. 80h)</option>
+              <option value="O|60">O — Projetos socioculturais ou de extensão (máx. 60h)</option>
+              <option value="P|20">P — Audiências online (máx. 20h)</option>
+              <option value="Q|90">Q — Cursos jurídicos presenciais (máx. 90h)</option>
+              <option value="R|60">R — Outros cursos jurídicos inclusive à distância / online (máx. 60h)</option>
+              <option value="T|40">T — Aula inaugural / evento de liga acadêmica (máx. 40h)</option>
+              <option value="U|40">U — Processos eleitorais internos e externos (Mesários e análogos) (máx. 40h)</option>
+            </select>
+          </div>
+          <div id="acLimiteInfo" style="display:none;background:#e8f4fd;border:1px solid #c5dff5;border-radius:8px;padding:8px 12px;font-size:11px;color:#2a5fa5">
+            <strong>⚠️ Limite máximo para este item:</strong> <span id="acLimiteValor"></span> &nbsp;|&nbsp;
+            <span id="acLimiteUsado"></span>
+          </div>
+          <input type="text" id="acNome" placeholder="Descrição detalhada (ex: Congresso Estadual de Direito Penal – OAB-TO)">
+          <div style="display:flex;gap:8px">
+            <input type="number" id="acHoras" placeholder="Horas a registrar" min="1" style="flex:1" oninput="checkAcLimit()">
+            <input type="text" id="acData" placeholder="Data (ex: Abr/2025)" style="flex:1">
+          </div>
+          <button class="btn-gold" onclick="adicionarAC()">+ Adicionar Atividade</button>
+        </div>
       </div>
     </div>
   </div>
-  <div class="card">
-    <div class="card-header"><span class="card-title">Registrar Atividade</span></div>
-    <div class="card-body">
-      <div class="ac-add-form">
-        <input type="text" id="acNome" placeholder="Descrição da atividade (ex: Minicurso de Processo Penal)">
-        <select id="acGrupo">
-          <option value="">Grupo / Tipo</option>
-          <option value="Ensino">📖 Ensino (cursos, disciplinas, seminários)</option>
-          <option value="Pesquisa">🔬 Pesquisa (projetos, publicações, monitorias)</option>
-          <option value="Extensão">🌱 Extensão (projetos, eventos, NPJ)</option>
-          <option value="Estágio">⚖️ Estágio/Prática extracurricular</option>
-          <option value="Cultural">🎭 Cultural e artístico</option>
-        </select>
-        <input type="number" id="acHoras" placeholder="Carga horária (horas)" min="1" max="235">
-        <input type="text" id="acData" placeholder="Data / Mês-Ano (ex: Mar 2025)">
-        <button class="btn-gold" onclick="adicionarAC()">+ Adicionar Atividade</button>
+
+  <!-- SUB-PAGE: MINHAS ATIVIDADES -->
+  <div id="acPage-minhas" style="display:none">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Minhas Atividades Registradas</span>
+        <span id="acCountBadge" style="font-size:11px;background:var(--gold-pale);padding:3px 8px;border-radius:10px;color:var(--ink-soft);border:1px solid var(--border)">0 registros</span>
+      </div>
+      <div class="card-body" style="padding:8px 16px">
+        <!-- Progresso por letra -->
+        <div id="acLetrasBars" style="margin-bottom:14px"></div>
+        <div id="acList"><div style="text-align:center;padding:20px;color:var(--ink-soft);font-size:13px">Nenhuma atividade registrada ainda.</div></div>
       </div>
     </div>
   </div>
-  <div class="card">
-    <div class="card-header"><span class="card-title">Minhas Atividades</span><span id="acCountBadge" style="font-size:11px;background:var(--gold-pale);padding:3px 8px;border-radius:10px;color:var(--ink-soft);border:1px solid var(--border)">0 registros</span></div>
-    <div class="card-body" style="padding:8px 16px">
-      <div id="acList"><div style="text-align:center;padding:20px;color:var(--ink-soft);font-size:13px">Nenhuma atividade registrada ainda.</div></div>
+
+  <!-- SUB-PAGE: TABELA NAC -->
+  <div id="acPage-tabela" style="display:none">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Tabela de Atividades (Art. 10º)</span>
+        <span style="font-size:10px;color:var(--ink-soft);background:var(--gold-pale);padding:3px 8px;border-radius:10px;border:1px solid var(--border)">Res. 004/2024</span>
+      </div>
+      <div class="card-body" style="padding:0">
+        <div id="acTabelaBody"></div>
+      </div>
     </div>
   </div>
+
+  <!-- SUB-PAGE: NORMAS -->
+  <div id="acPage-regras" style="display:none">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Normas e Orientações</span></div>
+      <div class="card-body" style="font-size:12px;line-height:1.7;color:var(--ink-soft)">
+        <div style="font-family:'Playfair Display';font-size:13px;font-weight:600;color:var(--ink);margin-bottom:10px;border-bottom:2px solid var(--gold);padding-bottom:6px">Resolução nº 004, de 18/11/2024 — Conselho do Curso de Direito/UnirG</div>
+
+        <div style="margin-bottom:12px">
+          <div style="font-weight:700;color:var(--ink);margin-bottom:4px">📌 Carga Horária Obrigatória</div>
+          <div>• <strong>Matriz 7:</strong> 240 horas complementares obrigatórias</div>
+          <div>• <strong>Matriz 8 (atual):</strong> 235 horas complementares obrigatórias</div>
+          <div>• O cumprimento é <strong>indispensável para colação de grau</strong> (Art. 23º)</div>
+        </div>
+
+        <div style="margin-bottom:12px">
+          <div style="font-weight:700;color:var(--ink);margin-bottom:4px">📋 Requisito de Diversidade (Art. 11º)</div>
+          <div>• O aluno deve enquadrar atividades em <strong>mínimo 5 (cinco) letras diferentes</strong></div>
+          <div>• O limite máximo por item deve ser respeitado mesmo que haja autorização do NAC</div>
+        </div>
+
+        <div style="margin-bottom:12px">
+          <div style="font-weight:700;color:var(--ink);margin-bottom:4px">📅 Prazos (Art. 13º)</div>
+          <div>• Protocolar os requerimentos até <strong>30 dias antes</strong> do final do período letivo</div>
+          <div>• O prazo é definido pelo calendário do NPJ (Núcleo de Práticas Jurídicas)</div>
+          <div>• As atividades podem ser realizadas a qualquer momento, inclusive nas férias</div>
+        </div>
+
+        <div style="margin-bottom:12px">
+          <div style="font-weight:700;color:var(--ink);margin-bottom:4px">📝 Como protocolar (Art. 8º e 17º)</div>
+          <div>1. Realizar a atividade e obter <strong>certificado/documento comprobatório</strong></div>
+          <div>2. Classificar conforme as letras A–U da tabela do Art. 10º</div>
+          <div>3. Protocolar requerimento no NAC com a documentação</div>
+          <div>4. Aguardar avaliação e aprovação pelo NAC</div>
+          <div>5. Carga horária lançada no histórico com menção <strong>"AC"</strong></div>
+        </div>
+
+        <div style="margin-bottom:12px">
+          <div style="font-weight:700;color:var(--ink);margin-bottom:4px">🔄 Aproveitamento de atividades anteriores (Art. 9º)</div>
+          <div>• A critério do NAC, podem ser aproveitadas atividades realizadas <strong>antes da vigência</strong> deste regulamento</div>
+          <div>• Transferidos podem solicitar aproveitamento das horas da instituição de origem</div>
+        </div>
+
+        <div style="margin-bottom:12px">
+          <div style="font-weight:700;color:var(--ink);margin-bottom:4px">⚖️ Vedações (Art. 22º)</div>
+          <div>• Atividades computadas como estágio obrigatório <strong>não podem</strong> ser contadas também como AC</div>
+        </div>
+
+        <div style="margin-bottom:4px">
+          <div style="font-weight:700;color:var(--ink);margin-bottom:4px">🏛️ Recursos (Art. 8º, VII)</div>
+          <div>• Cabe recurso ao Conselho de Curso em <strong>15 dias</strong> a contar da ciência do resultado</div>
+        </div>
+
+        <div style="margin-top:14px;padding:10px 12px;background:var(--gold-pale);border:1px solid var(--border);border-radius:8px;font-size:11px;color:var(--ink-soft)">
+          <strong>NAC — Núcleo de Atividades Complementares:</strong> coordenado pela Coordenadora de Estágio (NPJ) — Prof.ª Maydê Borges Beani Cardoso. Assinado pela Coordenadora do Curso de Direito — Prof.ª Verônica Silva do Prado Disconzi.
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <!-- PAINEL / DASHBOARD -->
@@ -989,7 +1149,7 @@ function showPage(id) {
   if (id === 'grade') renderGrade();
   if (id === 'notas') renderNotas();
   if (id === 'dashboard') renderDashboard();
-  if (id === 'atividades') renderAC();
+  if (id === 'atividades') { renderAC(); switchACTab('registro'); }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1172,50 +1332,215 @@ function previewNota(key, val) {
 // ─────────────────────────────────────────────────────────────────────────────
 // ATIVIDADES COMPLEMENTARES
 // ─────────────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// ATIVIDADES COMPLEMENTARES — Resolução 004/2024
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Tabela completa de itens com limites (Art. 10º)
+const AC_ITENS = {
+  A: { nome: "Monitoria de conteúdo jurídico",                              limite: 60, icon: "📚" },
+  B: { nome: "Pesquisas e projetos institucionais",                          limite: 60, icon: "🔬" },
+  C: { nome: "Grupos de estudo/pesquisa supervisionados",                    limite: 60, icon: "👥" },
+  D: { nome: "Congressos, oficinas e conferências jurídicas",                limite: 60, icon: "🎤" },
+  E: { nome: "Seminários e palestras jurídicas",                             limite: 60, icon: "📢" },
+  F: { nome: "Representação acadêmica/estudantil na IES",                    limite: 30, icon: "🎓" },
+  G: { nome: "Eventos acadêmicos / mostra científica com conteúdo jurídico", limite: 60, icon: "🏛️" },
+  H: { nome: "Participação em júri como ouvinte",                            limite: 40, icon: "⚖️" },
+  I: { nome: "Participação em Conselho de Sentença – membro",                limite: 40, icon: "🏩" },
+  J: { nome: "Artigos/capítulos publicados em revistas com referência",      limite: 40, icon: "📄", obs: "20h por artigo" },
+  K: { nome: "Apresentação de trabalhos em eventos científicos",             limite: 20, icon: "🗣️", obs: "1h por trabalho" },
+  L: { nome: "Participação em liga acadêmica – membro",                      limite: 90, icon: "🏅" },
+  M: { nome: "Concursos culturais, exposições e mostras",                    limite: 40, icon: "🎭" },
+  N: { nome: "Estágios jurídicos não obrigatórios",                          limite: 80, icon: "💼" },
+  O: { nome: "Projetos socioculturais ou de extensão",                       limite: 60, icon: "🌱" },
+  P: { nome: "Audiências online",                                            limite: 20, icon: "💻" },
+  Q: { nome: "Cursos jurídicos presenciais",                                 limite: 90, icon: "📖" },
+  R: { nome: "Outros cursos jurídicos inclusive à distância / online",       limite: 60, icon: "🌐" },
+  T: { nome: "Aula inaugural / evento de liga acadêmica",                    limite: 40, icon: "🎯" },
+  U: { nome: "Processos eleitorais internos e externos (Mesários e análogos)", limite: 40, icon: "🗳️" },
+};
+
+// Sub-tabs AC
+function switchACTab(tab) {
+  ['registro','minhas','tabela','regras'].forEach(t => {
+    document.getElementById('acPage-' + t).style.display = t === tab ? '' : 'none';
+    document.getElementById('acTab-' + t).classList.toggle('active', t === tab);
+  });
+  if (tab === 'tabela') renderACTabela();
+  if (tab === 'minhas') renderACMinhas();
+}
+
+function updateAcLimit() {
+  const sel = document.getElementById('acGrupo').value;
+  const info = document.getElementById('acLimiteInfo');
+  const lv = document.getElementById('acLimiteValor');
+  const lu = document.getElementById('acLimiteUsado');
+  if (!sel) { info.style.display = 'none'; return; }
+  const [letra, limite] = sel.split('|');
+  const item = AC_ITENS[letra];
+  if (!item) { info.style.display = 'none'; return; }
+  const usado = state.atividadesAC.filter(a => a.letra === letra).reduce((s,a) => s + a.horas, 0);
+  lv.textContent = limite + 'h';
+  lu.textContent = `Você já registrou ${usado}h neste item — disponível: ${Math.max(0, parseInt(limite) - usado)}h`;
+  info.style.display = '';
+  checkAcLimit();
+}
+
+function checkAcLimit() {
+  const sel = document.getElementById('acGrupo')?.value;
+  const hEl = document.getElementById('acHoras');
+  if (!sel || !hEl) return;
+  const [letra, limiteStr] = sel.split('|');
+  const limite = parseInt(limiteStr);
+  const usado = state.atividadesAC.filter(a => a.letra === letra).reduce((s,a) => s + a.horas, 0);
+  const horas = parseFloat(hEl.value) || 0;
+  const disponivel = Math.max(0, limite - usado);
+  if (horas > disponivel) {
+    hEl.style.borderColor = 'var(--red)';
+  } else {
+    hEl.style.borderColor = '';
+  }
+}
+
 function adicionarAC() {
   const nome = document.getElementById('acNome').value.trim();
-  const grupo = document.getElementById('acGrupo').value;
+  const sel  = document.getElementById('acGrupo').value;
   const horas = parseFloat(document.getElementById('acHoras').value);
   const data = document.getElementById('acData').value.trim();
-  if (!nome || !grupo || !horas || horas <= 0) { showNotif('Preencha todos os campos!'); return; }
-  state.atividadesAC.push({ nome, grupo, horas, data, id: Date.now() });
+
+  if (!nome || !sel || !horas || horas <= 0) { showNotif('Preencha todos os campos!'); return; }
+
+  const [letra, limiteStr] = sel.split('|');
+  const limite = parseInt(limiteStr);
+  const item = AC_ITENS[letra];
+  if (!item) { showNotif('Tipo inválido.'); return; }
+
+  // Check limit per letra
+  const usado = state.atividadesAC.filter(a => a.letra === letra).reduce((s,a) => s + a.horas, 0);
+  const disponivel = limite - usado;
+  if (disponivel <= 0) {
+    showNotif(`Limite de ${limite}h para o item ${letra} já atingido!`); return;
+  }
+  const horasEfetivas = Math.min(horas, disponivel);
+  if (horasEfetivas < horas) {
+    showNotif(`Registrando apenas ${horasEfetivas}h (limite restante para o item ${letra})`);
+  }
+
+  state.atividadesAC.push({ nome, letra, grupo: item.nome, horas: horasEfetivas, data, id: Date.now() });
   saveState();
   document.getElementById('acNome').value = '';
   document.getElementById('acGrupo').value = '';
   document.getElementById('acHoras').value = '';
   document.getElementById('acData').value = '';
+  document.getElementById('acLimiteInfo').style.display = 'none';
   renderAC();
-  showNotif('Atividade adicionada!');
+  if (horasEfetivas === horas) showNotif(`✓ ${horasEfetivas}h adicionadas — Item ${letra}`);
 }
 
-const AC_ICONS = { Ensino:'📖', Pesquisa:'🔬', Extensão:'🌱', Estágio:'⚖️', Cultural:'🎭' };
-
 function renderAC() {
-  const total = state.atividadesAC.reduce((s, a) => s + a.horas, 0);
   const exigido = 235;
-  const pct = Math.min(100, (total / exigido) * 100);
-  const faltando = Math.max(0, exigido - total);
+  // Calcular total respeitando limites por letra
+  let total = 0;
+  const porLetra = {};
+  state.atividadesAC.forEach(a => {
+    // backward compat: old entries had grupo/Ensino/etc, not letra
+    const letra = a.letra || '?';
+    if (!porLetra[letra]) porLetra[letra] = 0;
+    porLetra[letra] += a.horas;
+    total += a.horas;
+  });
+  // cap individual (just for display — insertion already capped)
+  let totalCapped = 0;
+  Object.entries(porLetra).forEach(([letra, h]) => {
+    const item = AC_ITENS[letra];
+    totalCapped += item ? Math.min(h, item.limite) : h;
+  });
 
+  const pct = Math.min(100, (totalCapped / exigido) * 100);
+  const faltando = Math.max(0, exigido - totalCapped);
+  const letrasDistintas = Object.keys(porLetra).length;
+
+  // Circle
   document.getElementById('acCircle').style.setProperty('--pct', pct.toFixed(1) + '%');
   document.getElementById('acPctVal').textContent = pct.toFixed(0) + '%';
-  document.getElementById('acHorasCumpridas').textContent = total;
+  document.getElementById('acHorasCumpridas').textContent = totalCapped;
   document.getElementById('acHorasFaltando').textContent = faltando;
-  document.getElementById('acCountBadge').textContent = state.atividadesAC.length + ' registros';
+
+  // Progress bar
+  const pb = document.getElementById('acProgressBar');
+  if (pb) { pb.style.width = pct.toFixed(1) + '%'; }
+  const pl = document.getElementById('acProgressLabel');
+  if (pl) pl.textContent = `${totalCapped} / ${exigido}h`;
+
+  // Letras
+  const lc = document.getElementById('acLetrasCount');
+  if (lc) lc.textContent = letrasDistintas;
+  const lo = document.getElementById('acLetrasOk');
+  const la = document.getElementById('acLetrasAlert');
+  if (lo && la) {
+    if (letrasDistintas >= 5) { lo.style.display = ''; la.textContent = ''; }
+    else { lo.style.display = 'none'; la.textContent = `(faltam ${5 - letrasDistintas})`; }
+  }
+
+  // Badge count
+  const cb = document.getElementById('acCountBadge');
+  if (cb) cb.textContent = state.atividadesAC.length + ' registros';
+}
+
+function renderACMinhas() {
+  renderAC();
+  // Barras por letra
+  const porLetra = {};
+  state.atividadesAC.forEach(a => {
+    if (!porLetra[a.letra]) porLetra[a.letra] = 0;
+    porLetra[a.letra] += a.horas;
+  });
+
+  const barsWrap = document.getElementById('acLetrasBars');
+  if (barsWrap) {
+    if (Object.keys(porLetra).length === 0) {
+      barsWrap.innerHTML = '';
+    } else {
+      barsWrap.innerHTML = '<div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-soft);margin-bottom:8px">Horas por item</div>' +
+        Object.entries(porLetra).sort((a,b) => a[0].localeCompare(b[0])).map(([letra, h]) => {
+          const item = AC_ITENS[letra] || { nome: letra, limite: 60 };
+          const pct = Math.min(100, h / item.limite * 100);
+          const col = pct >= 100 ? 'var(--green)' : pct >= 60 ? 'var(--gold)' : 'var(--blue)';
+          return `<div class="bar-row" style="margin-bottom:6px">
+            <div class="bar-label" style="font-size:10px;line-height:1.3;width:100px">
+              <span style="font-weight:700;color:var(--ink)">${letra}</span> — ${item.nome.substring(0,22)}…<br>
+              <span style="color:var(--ink-soft)">${h}h / ${item.limite}h</span>
+            </div>
+            <div class="bar-track" style="height:16px">
+              <div class="bar-fill" style="width:${pct}%;background:${col}">
+                ${pct > 15 ? `<span class="bar-fill-val">${pct.toFixed(0)}%</span>` : ''}
+              </div>
+              ${pct <= 15 ? `<span class="bar-empty-val">${pct.toFixed(0)}%</span>` : ''}
+            </div>
+          </div>`;
+        }).join('');
+    }
+  }
 
   const list = document.getElementById('acList');
+  if (!list) return;
   if (state.atividadesAC.length === 0) {
-    list.innerHTML = '<div style="text-align:center;padding:20px;color:var(--ink-soft);font-size:13px">Nenhuma atividade registrada ainda.</div>';
+    list.innerHTML = '<div style="text-align:center;padding:20px;color:var(--ink-soft);font-size:13px">Nenhuma atividade registrada ainda.<br>Use a aba "Registrar" para adicionar.</div>';
     return;
   }
   list.innerHTML = '';
   [...state.atividadesAC].reverse().forEach(a => {
+    const item = AC_ITENS[a.letra] || {};
     const row = document.createElement('div');
     row.className = 'ac-list-item';
     row.innerHTML = `
-      <div class="ac-list-icon">${AC_ICONS[a.grupo] || '📝'}</div>
+      <div class="ac-list-icon" style="font-size:16px">${item.icon || '📝'}</div>
       <div style="flex:1">
-        <div class="ac-list-name">${a.nome}</div>
-        <div style="font-size:10px;color:var(--ink-soft)">${a.grupo}${a.data ? ' · ' + a.data : ''}</div>
+        <div class="ac-list-name">${escapeHtml(a.nome)}</div>
+        <div style="font-size:10px;color:var(--ink-soft)">
+          <span style="background:var(--ink);color:var(--gold-light);padding:1px 6px;border-radius:6px;font-weight:700;font-size:10px">${a.letra || '?'}</span>
+          ${escapeHtml(a.grupo || '')}${a.data ? ' · ' + escapeHtml(a.data) : ''}
+        </div>
       </div>
       <div class="ac-list-h">+${a.horas}h</div>
       <div class="ac-del" onclick="removerAC(${a.id})">🗑</div>
@@ -1224,10 +1549,46 @@ function renderAC() {
   });
 }
 
+function renderACTabela() {
+  const body = document.getElementById('acTabelaBody');
+  if (!body) return;
+  const porLetra = {};
+  state.atividadesAC.forEach(a => {
+    if (!porLetra[a.letra]) porLetra[a.letra] = 0;
+    porLetra[a.letra] += a.horas;
+  });
+
+  body.innerHTML = Object.entries(AC_ITENS).map(([letra, item]) => {
+    const usado = porLetra[letra] || 0;
+    const pct = Math.min(100, usado / item.limite * 100);
+    const col = pct >= 100 ? 'var(--green)' : pct > 0 ? 'var(--gold)' : 'var(--border)';
+    const statusDot = pct >= 100 ? '🟢' : pct > 0 ? '🟡' : '⬜';
+    return `
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border)">
+        <div style="font-size:18px;flex-shrink:0">${item.icon}</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+            <span style="font-size:11px;font-weight:800;background:var(--ink);color:var(--gold-light);padding:2px 7px;border-radius:6px">${letra}</span>
+            <span style="font-size:12px;font-weight:600;color:var(--ink);line-height:1.2">${item.nome}</span>
+            ${item.obs ? `<span style="font-size:10px;color:var(--ink-soft);font-style:italic">(${item.obs})</span>` : ''}
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div style="flex:1;background:var(--border);border-radius:4px;height:6px;overflow:hidden">
+              <div style="width:${pct}%;height:100%;background:${col};border-radius:4px;transition:width .4s"></div>
+            </div>
+            <span style="font-size:10px;white-space:nowrap;color:var(--ink-soft)">${usado}h / <strong>${item.limite}h</strong></span>
+            <span style="font-size:12px">${statusDot}</span>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
 function removerAC(id) {
   state.atividadesAC = state.atividadesAC.filter(a => a.id !== id);
   saveState();
   renderAC();
+  renderACMinhas();
   showNotif('Atividade removida.');
 }
 
