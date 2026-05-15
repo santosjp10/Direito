@@ -427,6 +427,133 @@
   }
   .section-pill.active { background: var(--ink); color: var(--gold-light); border-color: var(--ink); }
 
+  /* Disc info edit panel */
+  .disc-info-panel {
+    margin-top: 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .disc-info-header {
+    padding: 8px 12px;
+    background: var(--ink);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .disc-info-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .disc-info-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .disc-info-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ink-soft);
+  }
+  .disc-info-input {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    resize: none;
+  }
+  .disc-info-input:focus { border-color: var(--gold); background: var(--white); }
+  .disc-info-row { display: flex; gap: 8px; }
+  .disc-info-row .disc-info-field { flex: 1; }
+  .disc-save-btn {
+    align-self: flex-start;
+    background: var(--ink);
+    color: var(--gold-light);
+    border: none;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.2s;
+  }
+  .disc-save-btn:hover { opacity: 0.85; }
+  .disc-professor-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--ink);
+    font-size: 11px; font-weight: 500;
+    padding: 3px 9px; border-radius: 14px;
+    margin-top: 5px;
+  }
+  .disc-situacao-select {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    outline: none;
+    cursor: pointer;
+  }
+  .disc-situacao-select:focus { border-color: var(--gold); }
+  /* Situação badge no header da disciplina */
+  .situacao-badge {
+    font-size: 9px; font-weight: 700;
+    padding: 2px 6px; border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .sit-cursando { background: #fff3cd; color: #856404; border: 1px solid #ffc107; }
+  .sit-aprovado { background: #d4edda; color: #155724; border: 1px solid #82c99a; }
+  .sit-reprovado { background: #f8d7da; color: #721c24; border: 1px solid #f0b0b0; }
+  .sit-pendente { background: #f5f5f5; color: #666; border: 1px solid #ccc; }
+
+  /* Radar chart */
+  .radar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0;
+  }
+  .radar-svg { overflow: visible; }
+  .radar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-top: 16px;
+    justify-content: center;
+  }
+  .radar-legend-item {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 11px; color: var(--ink-soft);
+  }
+  .radar-legend-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+  .radar-tooltip {
+    position: absolute;
+    background: var(--ink);
+    color: var(--gold-light);
+    font-size: 12px; font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 50;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
   @media (min-width: 600px) {
     .periodo-grid { grid-template-columns: repeat(10, 1fr); }
     .stats-grid { grid-template-columns: repeat(4, 1fr); }
@@ -536,6 +663,18 @@
     <div class="card-header"><span class="card-title">Desempenho por Área</span></div>
     <div class="card-body">
       <div class="bar-chart" id="dashAreaChart"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Radar de Competências</span>
+      <span style="font-size:10px;color:var(--ink-soft);background:var(--gold-pale);padding:3px 8px;border-radius:10px;border:1px solid var(--border)">eixos do PPC</span>
+    </div>
+    <div class="card-body" style="position:relative">
+      <div class="radar-wrap" id="dashRadar">
+        <div style="text-align:center;padding:30px;color:var(--ink-soft);font-size:13px">Registre notas para visualizar o radar.</div>
+      </div>
+      <div class="radar-tooltip" id="radarTooltip"></div>
     </div>
   </div>
   <div class="card">
@@ -768,18 +907,73 @@ const SK = 'direito_unirg_v1';
 let state = {
   notas: {},
   atividadesAC: [],
+  discInfo: {},
   periodoAtivo: 5,
   notasPeriodo: 5,
 };
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 
 function loadState() {
   try {
     const s = localStorage.getItem(SK);
     if (s) state = { ...state, ...JSON.parse(s) };
+    if (!state.discInfo) state.discInfo = {};
   } catch(e) {}
 }
 function saveState() {
   try { localStorage.setItem(SK, JSON.stringify(state)); } catch(e) {}
+}
+
+function saveDiscInfo(infoKey, periodo, idx) {
+  if (!state.discInfo) state.discInfo = {};
+  state.discInfo[infoKey] = {
+    professor: document.getElementById('prof-' + infoKey)?.value.trim() || '',
+    situacao: document.getElementById('sit-' + infoKey)?.value || 'pendente',
+    semestre: document.getElementById('sem-' + infoKey)?.value.trim() || '',
+    horario: document.getElementById('hor-' + infoKey)?.value.trim() || '',
+    obs: document.getElementById('obs-' + infoKey)?.value.trim() || '',
+  };
+  saveState();
+  showNotif('Informações salvas!');
+  // Re-render only the header badges without closing the panel
+  renderGradeHeader(infoKey, periodo, idx);
+}
+
+function renderGradeHeader(infoKey, periodo, idx) {
+  // Update the professor chip and situação badge in the header without full re-render
+  const info = state.discInfo[infoKey] || {};
+  const sit = info.situacao || 'pendente';
+  const sitLabels = { cursando:'Cursando', aprovado:'Aprovado', reprovado:'Reprovado', pendente:'Pendente' };
+  const sitClass = { cursando:'sit-cursando', aprovado:'sit-aprovado', reprovado:'sit-reprovado', pendente:'sit-pendente' };
+  const discEl = document.getElementById(`disc-${periodo}-${idx}`);
+  if (!discEl) return;
+  // Update professor chip in badges area
+  const badgesEl = discEl.querySelector('.disc-badges');
+  if (badgesEl) {
+    // remove existing professor chip
+    badgesEl.querySelectorAll('.disc-professor-chip').forEach(e => e.remove());
+    if (info.professor) {
+      const chip = document.createElement('span');
+      chip.className = 'disc-professor-chip';
+      chip.textContent = '👤 ' + info.professor;
+      badgesEl.appendChild(chip);
+    }
+  }
+  // Update situação badge
+  const headerEl = discEl.querySelector('.disc-header');
+  if (headerEl) {
+    headerEl.querySelectorAll('.situacao-badge').forEach(e => e.remove());
+    if (sit !== 'pendente') {
+      const chevron = headerEl.querySelector('.disc-chevron');
+      const badge = document.createElement('span');
+      badge.className = 'situacao-badge ' + sitClass[sit];
+      badge.textContent = sitLabels[sit];
+      headerEl.insertBefore(badge, chevron);
+    }
+  }
 }
 
 loadState();
@@ -835,6 +1029,13 @@ function renderGrade() {
     if (d.ext) badges.push(`<span class="badge badge-ext">🌱 Ext. ${d.ext}h</span>`);
     if (d.est) badges.push(`<span class="badge badge-est">⚖️ Estágio ${d.est}h</span>`);
 
+    // Dados personalizados salvos
+    const infoKey = 'info_' + d.cod + '_' + state.periodoAtivo + '_' + i;
+    const info = state.discInfo && state.discInfo[infoKey] ? state.discInfo[infoKey] : {};
+    const sit = info.situacao || 'pendente';
+    const sitLabels = { cursando:'Cursando', aprovado:'Aprovado', reprovado:'Reprovado', pendente:'Pendente' };
+    const sitClass = { cursando:'sit-cursando', aprovado:'sit-aprovado', reprovado:'sit-reprovado', pendente:'sit-pendente' };
+
     const div = document.createElement('div');
     div.className = 'disc-item';
     div.id = `disc-${state.periodoAtivo}-${i}`;
@@ -843,8 +1044,9 @@ function renderGrade() {
         <span class="disc-code">${d.cod !== '-' ? d.cod : 'OPT'}</span>
         <div style="flex:1">
           <div class="disc-name">${d.nome}</div>
-          <div class="disc-badges">${badges.join('')}</div>
+          <div class="disc-badges">${badges.join('')}${info.professor ? `<span class="disc-professor-chip">👤 ${escapeHtml(info.professor)}</span>` : ''}</div>
         </div>
+        ${sit !== 'pendente' ? `<span class="situacao-badge ${sitClass[sit]}">${sitLabels[sit]}</span>` : ''}
         <span class="disc-chevron">▼</span>
       </div>
       <div class="disc-body">
@@ -852,6 +1054,47 @@ function renderGrade() {
         <div class="ementa-text">${d.ementa}</div>
         <span class="area-tag" style="background:${ac.bg};color:${ac.color};border:1px solid ${ac.border}">${d.area}</span>
         ${d.prereq ? `<div class="prereq-row">⚠️ <span style="font-weight:600">Pré-requisito:</span> <span class="prereq-tag">${d.prereq}</span></div>` : ''}
+
+        <!-- Painel de personalização -->
+        <div class="disc-info-panel">
+          <div class="disc-info-header">✏️ Minhas Informações da Disciplina</div>
+          <div class="disc-info-body">
+            <div class="disc-info-row">
+              <div class="disc-info-field">
+                <label class="disc-info-label">👤 Professor(a)</label>
+                <input class="disc-info-input" id="prof-${infoKey}" type="text"
+                  placeholder="Nome do professor(a)" value="${escapeHtml(info.professor || '')}">
+              </div>
+              <div class="disc-info-field" style="max-width:130px">
+                <label class="disc-info-label">📋 Situação</label>
+                <select class="disc-situacao-select" id="sit-${infoKey}">
+                  <option value="pendente" ${sit==='pendente'?'selected':''}>⬜ Pendente</option>
+                  <option value="cursando" ${sit==='cursando'?'selected':''}>🟡 Cursando</option>
+                  <option value="aprovado" ${sit==='aprovado'?'selected':''}>🟢 Aprovado</option>
+                  <option value="reprovado" ${sit==='reprovado'?'selected':''}>🔴 Reprovado</option>
+                </select>
+              </div>
+            </div>
+            <div class="disc-info-row">
+              <div class="disc-info-field">
+                <label class="disc-info-label">📅 Semestre</label>
+                <input class="disc-info-input" id="sem-${infoKey}" type="text"
+                  placeholder="ex: 2025/1" value="${escapeHtml(info.semestre || '')}">
+              </div>
+              <div class="disc-info-field">
+                <label class="disc-info-label">🕐 Horário</label>
+                <input class="disc-info-input" id="hor-${infoKey}" type="text"
+                  placeholder="ex: Seg/Qua 19h–21h" value="${escapeHtml(info.horario || '')}">
+              </div>
+            </div>
+            <div class="disc-info-field">
+              <label class="disc-info-label">📝 Observações pessoais</label>
+              <textarea class="disc-info-input" id="obs-${infoKey}" rows="2"
+                placeholder="Anotações, dicas, materiais importantes...">${escapeHtml(info.obs || '')}</textarea>
+            </div>
+            <button class="disc-save-btn" onclick="saveDiscInfo('${infoKey}', ${state.periodoAtivo}, ${i})">💾 Salvar informações</button>
+          </div>
+        </div>
       </div>
     `;
     list.appendChild(div);
@@ -989,8 +1232,52 @@ function removerAC(id) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// DASHBOARD
+// EIXOS DE FORMAÇÃO (conforme PPC UnirG Direito 2025)
+// Mapeamento área → eixo de formação
 // ─────────────────────────────────────────────────────────────────────────────
+const EIXOS = {
+  "Fundamentos Jurídicos": {
+    color: "#3c3ca0", fill: "rgba(60,60,160,0.18)",
+    areas: ["Fundamentos"],
+    label: "Fundamentos\nJurídicos"
+  },
+  "Direito Público": {
+    color: "#3a7d44", fill: "rgba(58,125,68,0.18)",
+    areas: ["Constitucional", "Administrativo", "Internacional"],
+    label: "Direito\nPúblico"
+  },
+  "Direito Penal": {
+    color: "#b94040", fill: "rgba(185,64,64,0.18)",
+    areas: ["Penal"],
+    label: "Direito\nPenal"
+  },
+  "Direito Privado": {
+    color: "#2a5fa5", fill: "rgba(42,95,165,0.18)",
+    areas: ["Civil", "Empresarial"],
+    label: "Direito\nPrivado"
+  },
+  "Direito Processual": {
+    color: "#6b3fa0", fill: "rgba(107,63,160,0.18)",
+    areas: ["Processual"],
+    label: "Direito\nProcessual"
+  },
+  "Direito Social e Econômico": {
+    color: "#c2682a", fill: "rgba(194,104,42,0.18)",
+    areas: ["Trabalhista", "Tributário", "Ambiental"],
+    label: "Dir. Social\ne Econômico"
+  },
+  "Formação Prática": {
+    color: "#b7860a", fill: "rgba(183,134,10,0.18)",
+    areas: ["Prática"],
+    label: "Formação\nPrática"
+  },
+  "Extensão e Integração": {
+    color: "#2d6a4f", fill: "rgba(45,106,79,0.18)",
+    areas: ["Extensão"],
+    label: "Extensão e\nIntegração"
+  },
+};
+
 function calcStats() {
   let notas = [], aprovadas = 0, reprovadas = 0, semNota = 0;
   let areaTotals = {};
@@ -1025,11 +1312,139 @@ function calcStats() {
     periodoMedia[p] = pnotas.length > 0 ? pnotas.reduce((a,b) => a+b, 0) / pnotas.length : null;
   }
 
-  return { media, aprovadas, reprovadas, semNota, areaTotals, periodoMedia, acTotal, totalNotas: notas.length };
+  // Por eixo (para radar)
+  let eixoMedia = {};
+  Object.entries(EIXOS).forEach(([eixo, cfg]) => {
+    let sum = 0, cnt = 0;
+    cfg.areas.forEach(area => {
+      if (areaTotals[area]) { sum += areaTotals[area].sum; cnt += areaTotals[area].count; }
+    });
+    eixoMedia[eixo] = cnt > 0 ? sum / cnt : null;
+  });
+
+  return { media, aprovadas, reprovadas, semNota, areaTotals, periodoMedia, eixoMedia, acTotal, totalNotas: notas.length };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RADAR SVG CHART
+// ─────────────────────────────────────────────────────────────────────────────
+function renderRadar(eixoMedia) {
+  const wrap = document.getElementById('dashRadar');
+  const eixosArr = Object.entries(EIXOS);
+  const n = eixosArr.length;
+
+  // Check if any data exists
+  const hasData = Object.values(eixoMedia).some(v => v !== null);
+  if (!hasData) {
+    wrap.innerHTML = '<div style="text-align:center;padding:30px;color:var(--ink-soft);font-size:13px">Registre notas para visualizar o radar de competências.</div>';
+    return;
+  }
+
+  const size = Math.min(wrap.offsetWidth || 300, 300);
+  const cx = size / 2, cy = size / 2;
+  const R = (size / 2) - 44; // radius for max value (10)
+  const levels = 5; // concentric rings (2, 4, 6, 8, 10)
+
+  function polarToXY(angleRad, r) {
+    return { x: cx + r * Math.sin(angleRad), y: cy - r * Math.cos(angleRad) };
+  }
+
+  let svgContent = `<svg class="radar-svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">`;
+
+  // Grid rings
+  for (let l = 1; l <= levels; l++) {
+    const r = (R / levels) * l;
+    const pts = eixosArr.map((_, i) => {
+      const a = (2 * Math.PI * i) / n;
+      const p = polarToXY(a, r);
+      return `${p.x},${p.y}`;
+    }).join(' ');
+    const isMax = l === levels;
+    svgContent += `<polygon points="${pts}" fill="none" stroke="${isMax ? 'rgba(201,168,76,0.4)' : 'rgba(60,60,80,0.1)'}" stroke-width="${isMax ? 1.5 : 0.8}" stroke-dasharray="${isMax ? '' : '3,3'}"/>`;
+    // level label (value)
+    const labelVal = (10 / levels) * l;
+    const lp = polarToXY(0, r);
+    svgContent += `<text x="${lp.x + 3}" y="${lp.y - 2}" font-size="8" fill="rgba(60,60,80,0.45)" text-anchor="start">${labelVal % 1 === 0 ? labelVal : labelVal.toFixed(1)}</text>`;
+  }
+
+  // Axis lines + labels
+  eixosArr.forEach(([eixo, cfg], i) => {
+    const a = (2 * Math.PI * i) / n;
+    const outer = polarToXY(a, R);
+    svgContent += `<line x1="${cx}" y1="${cy}" x2="${outer.x}" y2="${outer.y}" stroke="rgba(60,60,80,0.15)" stroke-width="1"/>`;
+
+    // Label position (slightly outside)
+    const labelR = R + 22;
+    const lp = polarToXY(a, labelR);
+    const lines = cfg.label.split('\n');
+    const anchor = lp.x < cx - 5 ? 'end' : lp.x > cx + 5 ? 'start' : 'middle';
+    const yOff = lp.y < cy ? -6 : 2;
+    svgContent += `<text text-anchor="${anchor}" font-size="9" font-weight="600" fill="${cfg.color}" font-family="DM Sans,sans-serif">`;
+    lines.forEach((ln, li) => {
+      svgContent += `<tspan x="${lp.x}" dy="${li === 0 ? yOff : 11}">${ln}</tspan>`;
+    });
+    svgContent += `</text>`;
+  });
+
+  // Data polygon — actual scores
+  const dataPoints = eixosArr.map(([eixo], i) => {
+    const val = eixoMedia[eixo];
+    const r = val !== null ? (val / 10) * R : 0;
+    const a = (2 * Math.PI * i) / n;
+    return polarToXY(a, r);
+  });
+  const dataPoly = dataPoints.map(p => `${p.x},${p.y}`).join(' ');
+  svgContent += `<polygon points="${dataPoly}" fill="rgba(201,168,76,0.25)" stroke="rgba(201,168,76,0.9)" stroke-width="2" stroke-linejoin="round"/>`;
+
+  // Data dots + tooltips
+  eixosArr.forEach(([eixo, cfg], i) => {
+    const val = eixoMedia[eixo];
+    if (val === null) return;
+    const r = (val / 10) * R;
+    const a = (2 * Math.PI * i) / n;
+    const p = polarToXY(a, r);
+    svgContent += `<circle cx="${p.x}" cy="${p.y}" r="5" fill="${cfg.color}" stroke="white" stroke-width="2"
+      onmouseenter="showRadarTooltip(event,'${eixo}: ${val.toFixed(2)}')"
+      onmouseleave="hideRadarTooltip()"
+      ontouchstart="showRadarTooltip(event,'${eixo}: ${val.toFixed(2)}')"
+      style="cursor:pointer"/>`;
+    // Value label
+    const offset = val > 5 ? -10 : 10;
+    svgContent += `<text x="${p.x}" y="${p.y + offset}" text-anchor="middle" font-size="9" font-weight="700" fill="${cfg.color}" font-family="DM Sans,sans-serif">${val.toFixed(1)}</text>`;
+  });
+
+  svgContent += `</svg>`;
+
+  // Legend
+  let legend = `<div class="radar-legend">`;
+  eixosArr.forEach(([eixo, cfg]) => {
+    const val = eixoMedia[eixo];
+    legend += `<div class="radar-legend-item">
+      <div class="radar-legend-dot" style="background:${cfg.color}"></div>
+      <span>${cfg.label.replace('\n',' ')}</span>
+      ${val !== null ? `<span style="font-weight:700;color:${cfg.color}">${val.toFixed(1)}</span>` : '<span style="color:#aaa">—</span>'}
+    </div>`;
+  });
+  legend += `</div>`;
+
+  wrap.innerHTML = svgContent + legend;
+}
+
+function showRadarTooltip(e, text) {
+  const tip = document.getElementById('radarTooltip');
+  if (!tip) return;
+  tip.textContent = text;
+  tip.style.opacity = '1';
+  tip.style.left = (e.offsetX + 12) + 'px';
+  tip.style.top = (e.offsetY - 10) + 'px';
+}
+function hideRadarTooltip() {
+  const tip = document.getElementById('radarTooltip');
+  if (tip) tip.style.opacity = '0';
 }
 
 function renderDashboard() {
-  const { media, aprovadas, reprovadas, semNota, areaTotals, periodoMedia, acTotal, totalNotas } = calcStats();
+  const { media, aprovadas, reprovadas, semNota, areaTotals, periodoMedia, eixoMedia, acTotal, totalNotas } = calcStats();
   const acPct = Math.min(100, (acTotal / 235) * 100);
 
   const mediaColor = media >= 7 ? '#3a7d44' : media >= 6 ? '#b7860a' : media > 0 ? '#b94040' : '#666';
@@ -1063,7 +1478,6 @@ function renderDashboard() {
   pChart.innerHTML = '';
   for (let p = 1; p <= 10; p++) {
     const m = periodoMedia[p];
-    const hasDisciplinas = PERIODOS[p].disciplinas.some(d => state.notas[d.cod + '_' + p] !== undefined);
     const pct = m !== null ? (m / 10 * 100) : 0;
     const color = m === null ? '#ccc' : m >= 7 ? '#3a7d44' : m >= 6 ? '#b7860a' : '#b94040';
     const row = document.createElement('div');
@@ -1102,6 +1516,9 @@ function renderDashboard() {
       aChart.appendChild(row);
     });
   }
+
+  // Radar de competências por eixo
+  renderRadar(eixoMedia);
 
   // Progresso geral
   let totalDisc = 0, withNota = 0;
