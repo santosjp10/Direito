@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Direito UnirG — Guia Acadêmico</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink-soft: #3d3d5c;
+    --gold: #c9a84c;
+    --gold-light: #f0d98a;
+    --gold-pale: #fdf6e3;
+    --cream: #faf8f2;
+    --white: #ffffff;
+    --border: #e8e0cc;
+    --red: #b94040;
+    --green: #3a7d44;
+    --blue: #2a5fa5;
+    --purple: #6b3fa0;
+    --teal: #1a7a72;
+    --orange: #c2682a;
+    --shadow: 0 2px 12px rgba(26,26,46,0.08);
+    --shadow-lg: 0 8px 32px rgba(26,26,46,0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); min-height: 100vh; }
+
+  /* Header */
+  .app-header {
+    background: var(--ink);
+    color: var(--white);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+  .header-brand { display: flex; align-items: center; gap: 10px; }
+  .header-logo {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700; color: var(--ink);
+  }
+  .header-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600; line-height: 1.1; }
+  .header-subtitle { font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase; }
+  .header-period-badge {
+    background: rgba(201,168,76,0.2);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  /* Nav tabs */
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: rgba(0,0,0,0.2);
+    gap: 2px;
+    padding: 0 4px;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 6px;
+    background: none; border-top: none; border-left: none; border-right: none;
+  }
+  .nav-tab.active {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+    background: rgba(201,168,76,0.1);
+  }
+  .nav-tab .tab-icon { font-size: 14px; }
+
+  /* Pages */
+  .page { display: none; padding: 16px; }
+  .page.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .card-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .card-body { padding: 16px; }
+
+  /* Período selector */
+  .periodo-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .periodo-btn {
+    padding: 10px 4px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--white);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .periodo-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+  .periodo-btn .pnum {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    display: block;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 2px;
+  }
+  .periodo-btn.active .pnum { color: var(--gold-light); }
+
+  /* Disciplina item */
+  .disc-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .disc-header {
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex; align-items: flex-start; gap: 10px;
+    background: var(--white);
+    transition: background 0.2s;
+  }
+  .disc-header:hover { background: var(--gold-pale); }
+  .disc-code {
+    font-size: 9px;
+    font-weight: 600;
+    background: var(--ink);
+    color: var(--gold-light);
+    padding: 3px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .disc-name { font-size: 13px; font-weight: 600; color: var(--ink); flex: 1; line-height: 1.3; }
+  .disc-badges { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+  .badge {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+  .badge-ch { background: #e8f4fd; color: var(--blue); border: 1px solid #c5dff5; }
+  .badge-cred { background: #fef3e2; color: var(--orange); border: 1px solid #f5d9aa; }
+  .badge-ead { background: #e8f5e9; color: var(--green); border: 1px solid #b5ddb9; }
+  .badge-ext { background: #f3e8ff; color: var(--purple); border: 1px solid #d0b0f0; }
+  .badge-est { background: #fce8e8; color: var(--red); border: 1px solid #f0b0b0; }
+  .disc-chevron { font-size: 12px; color: var(--ink-soft); margin-left: auto; flex-shrink: 0; margin-top: 2px; transition: transform 0.2s; }
+  .disc-item.open .disc-chevron { transform: rotate(180deg); }
+  .disc-body {
+    display: none;
+    padding: 14px;
+    background: var(--gold-pale);
+    border-top: 1px solid var(--border);
+  }
+  .disc-item.open .disc-body { display: block; }
+  .ementa-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-soft); font-weight: 600; margin-bottom: 6px; }
+  .ementa-text { font-size: 12px; color: var(--ink-soft); line-height: 1.6; }
+  .prereq-row { margin-top: 10px; display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ink-soft); }
+  .prereq-tag { background: #fff3cd; border: 1px solid #ffc107; padding: 2px 6px; border-radius: 4px; font-size: 10px; color: #856404; }
+  .area-tag { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 20px; font-size: 10px; font-weight: 600; }
+
+  /* Summary box */
+  .periodo-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .sum-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .sum-val { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1; }
+  .sum-label { font-size: 10px; color: var(--ink-soft); margin-top: 2px; line-height: 1.2; }
+
+  /* Dashboard */
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .stat-val { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-soft); margin-top: 4px; }
+  .stat-sub { font-size: 10px; color: var(--ink-soft); opacity: 0.7; margin-top: 2px; }
+  .progress-bar-wrap { background: var(--border); border-radius: 4px; height: 8px; margin: 6px 0; overflow: hidden; }
+  .progress-bar-fill { height: 100%; border-radius: 4px; transition: width 0.5s; }
+
+  /* Notas */
+  .nota-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .nota-item:last-child { border-bottom: none; }
+  .nota-name { flex: 1; font-size: 12px; font-weight: 500; color: var(--ink); line-height: 1.3; }
+  .nota-periodo { font-size: 10px; color: var(--ink-soft); }
+  .nota-input {
+    width: 60px;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Playfair Display', serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .nota-input:focus { border-color: var(--gold); }
+  .nota-status { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .nota-status.aprovado { background: var(--green); }
+  .nota-status.reprovado { background: var(--red); }
+  .nota-status.sem { background: var(--border); }
+
+  /* Gráfico de barras */
+  .bar-chart { padding: 8px 0; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .bar-label { font-size: 11px; color: var(--ink-soft); width: 110px; flex-shrink: 0; line-height: 1.2; }
+  .bar-track { flex: 1; background: var(--border); border-radius: 4px; height: 20px; overflow: hidden; position: relative; }
+  .bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; transition: width 0.6s; }
+  .bar-fill-val { font-size: 11px; font-weight: 700; color: white; }
+  .bar-empty-val { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--ink-soft); }
+
+  /* Atividades complementares */
+  .ac-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .ac-total-badge {
+    background: var(--ink);
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+  }
+  .ac-circle {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: conic-gradient(var(--gold) 0%, var(--gold) var(--pct), var(--border) var(--pct), var(--border) 100%);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px;
+    position: relative;
+  }
+  .ac-circle-inner {
+    width: 86px; height: 86px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+  }
+  .ac-pct-val { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--ink); }
+  .ac-pct-lbl { font-size: 9px; color: var(--ink-soft); }
+  .ac-add-form { display: flex; flex-direction: column; gap: 8px; }
+  .ac-add-form input, .ac-add-form select {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    outline: none;
+  }
+  .ac-add-form input:focus, .ac-add-form select:focus { border-color: var(--gold); }
+  .btn-gold {
+    background: var(--ink);
+    color: var(--gold-light);
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+  }
+  .btn-gold:hover { background: #2a2a4e; }
+  .ac-list-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ac-list-item:last-child { border-bottom: none; }
+  .ac-list-icon { font-size: 18px; flex-shrink: 0; }
+  .ac-list-name { flex: 1; font-size: 12px; font-weight: 500; }
+  .ac-list-h { font-size: 12px; color: var(--green); font-weight: 700; white-space: nowrap; }
+  .ac-del { cursor: pointer; color: var(--red); font-size: 16px; flex-shrink: 0; }
+  .ac-grupo-row { display: flex; gap: 6px; margin-bottom: 6px; }
+  .ac-grupo-chip {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--gold-pale);
+    border: 1px solid var(--border);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .ac-grupo-chip.selected { background: var(--ink); color: var(--gold-light); border-color: var(--ink); }
+
+  /* Curso info */
+  .info-section { margin-bottom: 20px; }
+  .info-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 10px 0 8px;
+    border-bottom: 2px solid var(--gold);
+    margin-bottom: 12px;
+  }
+  .info-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .info-row:last-child { border-bottom: none; }
+  .info-key { color: var(--ink-soft); font-weight: 500; }
+  .info-val { color: var(--ink); font-weight: 600; text-align: right; max-width: 55%; }
+  .area-pill {
+    display: inline-block;
+    margin: 3px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* Optativas */
+  .optativa-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .optativa-item:last-child { border-bottom: none; }
+  .optativa-bullet {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* Radar / area chart */
+  .area-chart-wrap { position: relative; display: flex; justify-content: center; }
+  svg.radar { overflow: visible; }
+
+  /* Notification */
+  .notif {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--ink); color: var(--gold-light);
+    padding: 10px 20px; border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+    z-index: 999;
+    box-shadow: var(--shadow-lg);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+    white-space: nowrap;
+  }
+  .notif.show { opacity: 1; }
+
+  .section-pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .section-pill {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .section-pill.active { background: var(--ink); color: var(--gold-light); border-color: var(--ink); }
+
+  @media (min-width: 600px) {
+    .periodo-grid { grid-template-columns: repeat(10, 1fr); }
+    .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    .page { padding: 20px; max-width: 860px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="header-top">
+    <div class="header-brand">
+      <div class="header-logo">Ⓓ</div>
+      <div>
+        <div class="header-title">Direito UnirG</div>
+        <div class="header-subtitle">Guia Acadêmico 2025</div>
+      </div>
+    </div>
+    <div class="header-period-badge" id="currentPeriodBadge">5º Período</div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('grade')" id="tab-grade"><span class="tab-icon">📚</span>Grade</button>
+    <button class="nav-tab" onclick="showPage('notas')" id="tab-notas"><span class="tab-icon">📊</span>Notas</button>
+    <button class="nav-tab" onclick="showPage('atividades')" id="tab-atividades"><span class="tab-icon">🎯</span>Atividades</button>
+    <button class="nav-tab" onclick="showPage('dashboard')" id="tab-dashboard"><span class="tab-icon">📈</span>Painel</button>
+    <button class="nav-tab" onclick="showPage('info')" id="tab-info"><span class="tab-icon">ℹ️</span>Curso</button>
+  </div>
+</div>
+
+<!-- GRADE CURRICULAR -->
+<div class="page active" id="page-grade">
+  <div class="periodo-grid" id="periodoBtns"></div>
+  <div class="periodo-summary" id="periodoSummary"></div>
+  <div id="discList"></div>
+</div>
+
+<!-- NOTAS -->
+<div class="page" id="page-notas">
+  <div class="section-pill-row" id="notasPeriodPills"></div>
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title" id="notasCardTitle">Registrar Notas</span>
+      <span style="font-size:11px;color:var(--ink-soft)">Mín. aprovação: 6,0</span>
+    </div>
+    <div class="card-body" style="padding: 8px 16px">
+      <div id="notasList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ATIVIDADES COMPLEMENTARES -->
+<div class="page" id="page-atividades">
+  <div class="card">
+    <div class="card-body" style="text-align:center;padding:20px">
+      <div class="ac-circle" id="acCircle" style="--pct:0%">
+        <div class="ac-circle-inner">
+          <div class="ac-pct-val" id="acPctVal">0%</div>
+          <div class="ac-pct-lbl">concluído</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:16px;font-size:12px">
+        <div><span style="font-family:'Playfair Display';font-size:20px;font-weight:700;color:var(--green)" id="acHorasCumpridas">0</span><br><span style="color:var(--ink-soft)">horas cumpridas</span></div>
+        <div style="width:1px;background:var(--border)"></div>
+        <div><span style="font-family:'Playfair Display';font-size:20px;font-weight:700;color:var(--ink)">235</span><br><span style="color:var(--ink-soft)">horas exigidas</span></div>
+        <div style="width:1px;background:var(--border)"></div>
+        <div><span style="font-family:'Playfair Display';font-size:20px;font-weight:700;color:var(--red)" id="acHorasFaltando">235</span><br><span style="color:var(--ink-soft)">horas faltando</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">Registrar Atividade</span></div>
+    <div class="card-body">
+      <div class="ac-add-form">
+        <input type="text" id="acNome" placeholder="Descrição da atividade (ex: Minicurso de Processo Penal)">
+        <select id="acGrupo">
+          <option value="">Grupo / Tipo</option>
+          <option value="Ensino">📖 Ensino (cursos, disciplinas, seminários)</option>
+          <option value="Pesquisa">🔬 Pesquisa (projetos, publicações, monitorias)</option>
+          <option value="Extensão">🌱 Extensão (projetos, eventos, NPJ)</option>
+          <option value="Estágio">⚖️ Estágio/Prática extracurricular</option>
+          <option value="Cultural">🎭 Cultural e artístico</option>
+        </select>
+        <input type="number" id="acHoras" placeholder="Carga horária (horas)" min="1" max="235">
+        <input type="text" id="acData" placeholder="Data / Mês-Ano (ex: Mar 2025)">
+        <button class="btn-gold" onclick="adicionarAC()">+ Adicionar Atividade</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">Minhas Atividades</span><span id="acCountBadge" style="font-size:11px;background:var(--gold-pale);padding:3px 8px;border-radius:10px;color:var(--ink-soft);border:1px solid var(--border)">0 registros</span></div>
+    <div class="card-body" style="padding:8px 16px">
+      <div id="acList"><div style="text-align:center;padding:20px;color:var(--ink-soft);font-size:13px">Nenhuma atividade registrada ainda.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAINEL / DASHBOARD -->
+<div class="page" id="page-dashboard">
+  <div class="stats-grid" id="dashStats"></div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">Desempenho por Período</span></div>
+    <div class="card-body">
+      <div class="bar-chart" id="dashPeriodoChart"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">Desempenho por Área</span></div>
+    <div class="card-body">
+      <div class="bar-chart" id="dashAreaChart"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">Progresso do Curso</span></div>
+    <div class="card-body" id="dashProgress"></div>
+  </div>
+</div>
+
+<!-- CURSO INFO -->
+<div class="page" id="page-info">
+  <div class="info-section">
+    <div class="info-section-title">Identificação do Curso</div>
+    <div class="info-row"><span class="info-key">Instituição</span><span class="info-val">Universidade de Gurupi – UnirG</span></div>
+    <div class="info-row"><span class="info-key">Curso</span><span class="info-val">Bacharelado em Direito</span></div>
+    <div class="info-row"><span class="info-key">Modalidade</span><span class="info-val">Presencial</span></div>
+    <div class="info-row"><span class="info-key">Turno</span><span class="info-val">Noturno</span></div>
+    <div class="info-row"><span class="info-key">Duração Normal</span><span class="info-val">10 semestres (5 anos)</span></div>
+    <div class="info-row"><span class="info-key">Duração Máxima</span><span class="info-val">15 semestres (7,5 anos)</span></div>
+    <div class="info-row"><span class="info-key">Vigência do PPC</span><span class="info-val">A partir de 2023/1</span></div>
+    <div class="info-row"><span class="info-key">Coordenadora</span><span class="info-val">Verônica Silva do Prado Disconzi</span></div>
+  </div>
+  <div class="info-section">
+    <div class="info-section-title">Carga Horária Total</div>
+    <div class="info-row"><span class="info-key">Total Geral (60 min)</span><span class="info-val" style="color:var(--blue);font-size:16px;font-family:'Playfair Display'">3.700 h</span></div>
+    <div class="info-row"><span class="info-key">Total (50 min / aulas)</span><span class="info-val">4.440 h/a</span></div>
+    <div class="info-row"><span class="info-key">Créditos Totais</span><span class="info-val">231 créditos</span></div>
+    <div class="info-row"><span class="info-key">Disciplinas (C/H teórica)</span><span class="info-val">1.815 h</span></div>
+    <div class="info-row"><span class="info-key">EAD</span><span class="info-val">735 h (19,86%)</span></div>
+    <div class="info-row"><span class="info-key">Extensão Curricularizada</span><span class="info-val">375 h (10,13%)</span></div>
+    <div class="info-row"><span class="info-key">Estágio Supervisionado</span><span class="info-val">270 h (7,29%)</span></div>
+    <div class="info-row"><span class="info-key">Atividades Complementares</span><span class="info-val">235 h (6,35%)</span></div>
+  </div>
+  <div class="info-section">
+    <div class="info-section-title">Áreas de Conhecimento</div>
+    <div>
+      <span class="area-pill" style="background:#e8f4fd;color:var(--blue);border:1px solid #c5dff5">⚖️ Direito Civil</span>
+      <span class="area-pill" style="background:#fce8e8;color:var(--red);border:1px solid #f0b0b0">🔒 Direito Penal</span>
+      <span class="area-pill" style="background:#e8f5e9;color:var(--green);border:1px solid #b5ddb9">🏛️ Direito Constitucional</span>
+      <span class="area-pill" style="background:#f3e8ff;color:var(--purple);border:1px solid #d0b0f0">📋 Direito Processual</span>
+      <span class="area-pill" style="background:#fef3e2;color:var(--orange);border:1px solid #f5d9aa">💼 Direito Trabalhista</span>
+      <span class="area-pill" style="background:#e0f7fa;color:var(--teal);border:1px solid #a5d9dd">🌍 Direito Internacional</span>
+      <span class="area-pill" style="background:#f9f0ff;color:#7b3fad;border:1px solid #d8b0f0">⚙️ Direito Administrativo</span>
+      <span class="area-pill" style="background:#fff8e1;color:#b7860a;border:1px solid #f5d97a">💰 Direito Tributário</span>
+      <span class="area-pill" style="background:#e8fdf3;color:#256b3c;border:1px solid #90d4a8">🌱 Direito Ambiental</span>
+      <span class="area-pill" style="background:#fef5f0;color:#c0420d;border:1px solid #f5b490">🏢 Direito Empresarial</span>
+      <span class="area-pill" style="background:#f5f5ff;color:#3c3ca0;border:1px solid #b0b0e8">📖 Fundamentos Jurídicos</span>
+    </div>
+  </div>
+  <div class="info-section">
+    <div class="info-section-title">Disciplinas Optativas</div>
+    <div class="card" style="margin-bottom:0">
+      <div class="card-body" style="padding:10px 16px">
+        <div class="optativa-item"><div class="optativa-bullet"></div><div><div style="font-size:13px;font-weight:600">Arbitragem</div><div style="font-size:11px;color:var(--ink-soft)">2 créditos · 30 h/a · EAD</div></div></div>
+        <div class="optativa-item"><div class="optativa-bullet"></div><div><div style="font-size:13px;font-weight:600">Compliance</div><div style="font-size:11px;color:var(--ink-soft)">2 créditos · 30 h/a · EAD</div></div></div>
+        <div class="optativa-item"><div class="optativa-bullet"></div><div><div style="font-size:13px;font-weight:600">Direito Eleitoral</div><div style="font-size:11px;color:var(--ink-soft)">2 créditos · 30 h/a · EAD</div></div></div>
+        <div class="optativa-item"><div class="optativa-bullet"></div><div><div style="font-size:13px;font-weight:600">Educação Financeira</div><div style="font-size:11px;color:var(--ink-soft)">2 créditos · 30 h/a · EAD</div></div></div>
+        <div class="optativa-item"><div class="optativa-bullet"></div><div><div style="font-size:13px;font-weight:600">Empreendedorismo</div><div style="font-size:11px;color:var(--ink-soft)">2 créditos · 30 h/a · EAD</div></div></div>
+        <div class="optativa-item"><div class="optativa-bullet"></div><div><div style="font-size:13px;font-weight:600">Libras</div><div style="font-size:11px;color:var(--ink-soft)">2 créditos · 30 h/a · EAD</div></div></div>
+        <div class="optativa-item"><div class="optativa-bullet"></div><div><div style="font-size:13px;font-weight:600">Medicina Legal</div><div style="font-size:11px;color:var(--ink-soft)">2 créditos · 30 h/a · EAD</div></div></div>
+        <div class="optativa-item"><div class="optativa-bullet"></div><div><div style="font-size:13px;font-weight:600">Psicologia Jurídica</div><div style="font-size:11px;color:var(--ink-soft)">2 créditos · 30 h/a · EAD</div></div></div>
+        <div class="optativa-item"><div class="optativa-bullet"></div><div><div style="font-size:13px;font-weight:600">Direito Penal Especial</div><div style="font-size:11px;color:var(--ink-soft)">2 créditos · 30 h/a · EAD</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="notif" id="notif"></div>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+// DATA — Grade Curricular Completa
+// ─────────────────────────────────────────────────────────────────────────────
+const PERIODOS = {
+  1: {
+    titulo: "Primeiro Período",
+    creditos: 21, ch60: 315, ch50: 378,
+    disciplinas: [
+      { cod:"63011475", nome:"Teoria do Direito", cred:4, teoria:30, ead:30, ch:60, area:"Fundamentos", ementa:"Noção preliminar de Direito. O direito e as demais normas sociais. Formação do Direito moderno: racionalismo e direito positivo. O positivismo jurídico. Teoria da Norma e Teoria do Ordenamento. Pós-Positivismo. Direito como processo, como interpretação e como decisão." },
+      { cod:"63011476", nome:"Teoria do Estado", cred:4, teoria:30, ead:30, ch:60, area:"Fundamentos", ementa:"Formação histórica do Estado Constitucional de Direito. Elementos constitutivos do Estado. Soberania. Formas de Estado. Sistemas, regimes e formas de governo. Democracia representativa, sistemas eleitorais e partidos políticos. Direito e política. Sociedade civil e movimentos sociais." },
+      { cod:"63011462", nome:"Direito Civil I", cred:4, teoria:60, ead:0, ch:60, area:"Civil", ementa:"Evolução histórica do direito civil brasileiro. Teoria geral do direito: as pessoas, os direitos da personalidade e os bens." },
+      { cod:"63011469", nome:"Direito Constitucional I", cred:4, teoria:60, ead:0, ch:60, area:"Constitucional", ementa:"Constituição: conceito, classificação, teorias. Constituição de 1988: princípios e objetivos fundamentais. Direitos fundamentais: direitos e deveres individuais e coletivos. Direitos sociais, de nacionalidade e políticos. Garantias processuais dos direitos fundamentais." },
+      { cod:"63011486", nome:"Tecnologias Digitais Aplicadas", cred:2, teoria:15, ead:15, ch:30, area:"Fundamentos", ementa:"Competências digitais na área jurídica. Sistemas especialistas jurídicos e inovação. Tecnologias e metodologias digitais emergentes para análises inteligentes. Regulação e ferramentas da Inteligência Artificial no Direito." },
+      { cod:"63011487", nome:"Pesquisa e Iniciação Científica", cred:2, teoria:30, ead:0, ch:30, area:"Fundamentos", ementa:"Construção e delimitação do tema para elaboração do projeto de iniciação científica. Procedimentos científicos: problema, estudo de caso, protocolo de ação. Projetos que envolvam interdisciplinaridade, inovação tecnológica e empreendedorismo." },
+      { cod:"63011139", nome:"Atividades Integradoras I", cred:1, ext:15, ch:15, area:"Extensão", ementa:"Função social da formação universitária. Extensão Universitária e curricularização. Interdisciplinaridade, trabalho em equipe e empreendedorismo. Objetivos do Desenvolvimento Sustentável. Os cinco eixos extensionistas da UnirG. Elaboração de pré-projeto de extensão." },
+    ]
+  },
+  2: {
+    titulo: "Segundo Período",
+    creditos: 21, ch60: 315, ch50: 378,
+    disciplinas: [
+      { cod:"63011488", nome:"Sociologia Jurídica", cred:4, teoria:15, ext:30, ead:15, ch:60, area:"Fundamentos", ementa:"Direito como fato social. Origens da Sociologia do Direito. Pensamento de Beccaria, Durkheim, Weber e Marx. Pluralismo jurídico, normas jurídicas e mudança social. Direito, ética e solidariedade. Análise das relações étnico-raciais e história afro-brasileira e indígena." },
+      { cod:"63011463", nome:"Direito Civil II", cred:4, teoria:60, ead:0, ch:60, area:"Civil", ementa:"Fatos jurídicos. Negócio jurídico: plano da existência, validade e eficácia. Atos ilícitos. Teoria das nulidades. Prescrição e decadência. Prova dos negócios jurídicos." },
+      { cod:"63011470", nome:"Direito Constitucional II", cred:4, teoria:45, ext:15, ead:0, ch:60, area:"Constitucional", ementa:"Estrutura e organização do Estado Brasileiro. Defesa do Estado e das Instituições Democráticas. Organização dos Poderes. Funções essenciais à Justiça. Ordem social. Normas Constitucionais: eficácia. Controles de Constitucionalidade e Convencionalidade." },
+      { cod:"63011471", nome:"Direito Penal I", cred:4, teoria:60, ead:0, ch:60, area:"Penal", ementa:"Teoria geral. Conceito e princípios do Direito Penal. Criminologia. Norma penal. Aplicação da Lei Penal. Crime. Tipicidade. Tentativa. Antijuridicidade. Culpabilidade. Concurso de Pessoas." },
+      { cod:"63011489", nome:"Direito Internacional", cred:4, teoria:30, ead:30, ch:60, area:"Internacional", ementa:"Conceito e princípios do Direito Internacional Público e Privado. Sujeitos de DIP. Normas de DIP. Responsabilidade internacional. Jurisdição internacional. Imunidades. Proteção diplomática. Solução de conflitos. Tratados sobre direitos humanos de povos afrodescendentes, indígenas e tribais." },
+      { cod:"63011140", nome:"Atividades Integradoras II", cred:1, ext:15, ch:15, area:"Extensão", ementa:"Identificação de problemática social regional. Investigação e diagnóstico para intervenção interdisciplinar. Elaboração e execução de Plano de Ação Extensionista. Socialização dos relatos de experiências extensionistas em evento científico." },
+    ]
+  },
+  3: {
+    titulo: "Terceiro Período",
+    creditos: 23, ch60: 345, ch50: 414,
+    disciplinas: [
+      { cod:"63011490", nome:"Filosofia Jurídica", cred:4, teoria:30, ext:15, ead:15, ch:60, area:"Fundamentos", ementa:"Doutrina do direito na filosofia antiga, cristã, moderna e contemporânea. Aspectos jurídicos, axiológicos, ético-morais e políticos. Reflexão filosófica sobre relações étnico-raciais, dignidade humana e contribuição das matrizes africanas e indígenas para a construção de valores de justiça e igualdade." },
+      { cod:"63011464", nome:"Direito Civil III", cred:4, teoria:60, ead:0, ch:60, area:"Civil", ementa:"Teoria geral das obrigações: conceito, elementos e fontes. Modalidades das obrigações. Transmissão das obrigações. Adimplemento e extinção das obrigações. Inadimplemento e consequências." },
+      { cod:"63011491", nome:"Direitos Humanos", cred:2, ext:15, ead:15, ch:30, area:"Fundamentos", ementa:"Origem histórica dos direitos humanos. Sistemas internacionais e regionais de proteção. Direitos civis, políticos, econômicos, sociais e culturais. Mecanismos de proteção e efetividade. Vulnerabilidades e grupos minoritários." },
+      { cod:"63011472", nome:"Direito Penal II", cred:4, teoria:60, ead:0, ch:60, area:"Penal", ementa:"Concurso de infrações penais. Punibilidade. Das penas e suas espécies. Cominação, aplicação e execução das penas. Medidas de segurança. Ação penal. Extinção da punibilidade." },
+      { cod:"63011477", nome:"Teoria do Processo", cred:4, teoria:45, ext:15, ead:0, ch:60, area:"Processual", ementa:"Teoria geral do processo. Jurisdição, ação e processo. Partes e advogados. Atos processuais. Processo como instrumento de realização do Direito e mecanismo de resolução de conflitos." },
+      { cod:"63011492", nome:"Direito Ambiental e Sustentabilidade", cred:4, teoria:30, ext:30, ead:0, ch:60, area:"Ambiental", ementa:"Princípios do Direito Ambiental. Política Nacional do Meio Ambiente. Responsabilidade ambiental. Tutela jurídica dos recursos naturais. Licenciamento ambiental. Crimes ambientais. Desenvolvimento sustentável." },
+      { cod:"63011141", nome:"Atividades Integradoras III", cred:1, ext:15, ch:15, area:"Extensão", ementa:"Consolidação das experiências extensionistas. Produção de material educativo. Intervenção em comunidade sobre temas jurídicos relevantes. Avaliação e sistematização das práticas extensionistas." },
+    ]
+  },
+  4: {
+    titulo: "Quarto Período",
+    creditos: 25, ch60: 375, ch50: 450,
+    disciplinas: [
+      { cod:"63011493", nome:"Direito Financeiro", cred:2, ead:30, ch:30, area:"Tributário", ementa:"Conceito e autonomia do Direito Financeiro. Atividade financeira do Estado. Orçamento público. Receitas e despesas públicas. Crédito público e dívida pública. Fiscalização financeira e orçamentária." },
+      { cod:"63011494", nome:"Hermenêutica e Aplicação do Direito", cred:2, teoria:30, ead:0, ch:30, area:"Fundamentos", ementa:"Conceito e objeto da hermenêutica jurídica. Escolas e métodos de interpretação. Interpretação constitucional. Aplicação do Direito: integração das lacunas. Analogia, costumes e princípios gerais do Direito." },
+      { cod:"63011495", nome:"Direito e Transformação Digital", cred:2, ead:30, ch:30, area:"Fundamentos", ementa:"Direito Digital: proteção de dados pessoais (LGPD). Crimes cibernéticos. Contratos eletrônicos. Propriedade intelectual na era digital. Inteligência artificial e responsabilidade jurídica. Marco Civil da Internet." },
+      { cod:"63011465", nome:"Direito Civil IV", cred:4, teoria:30, ead:30, ch:60, area:"Civil", ementa:"Contratos em geral: conceito, função social, princípios e formação. Contratos em espécie: compra e venda, doação, locação, prestação de serviços, mandato, fiança e outros. Responsabilidade civil contratual." },
+      { cod:"63011473", nome:"Direito Penal III", cred:4, teoria:30, ead:30, ch:60, area:"Penal", ementa:"Parte especial do Código Penal. Crimes contra a pessoa: homicídio, lesão corporal, periclitação da vida, rixa. Crimes contra o patrimônio: furto, roubo, extorsão, estelionato. Crimes contra a dignidade sexual." },
+      { cod:"63011478", nome:"Direito Processual Penal I", cred:4, teoria:60, ead:0, ch:60, area:"Processual", ementa:"Princípios do processo penal. Inquérito policial. Ação penal. Jurisdição e competência. Partes e advogados. Atos processuais. Medidas cautelares. Citações e intimações." },
+      { cod:"63011496", nome:"Métodos Consensuais de Solução de Conflitos", cred:2, ext:15, ead:15, ch:30, area:"Processual", ementa:"Autocomposição e heterocomposição. Mediação: princípios e técnicas. Conciliação. Arbitragem. Negociação. Prática conciliatória e sistema multiportas de acesso à justiça." },
+      { cod:"63011481", nome:"Direito Processual Civil I", cred:4, teoria:60, ead:0, ch:60, area:"Processual", ementa:"Normas fundamentais do processo civil (CPC/2015). Jurisdição, ação e processo. Partes e procuradores. Competência. Atos processuais. Formação, suspensão e extinção do processo." },
+      { cod:"63011142", nome:"Atividades Integradoras IV", cred:1, ext:15, ch:15, area:"Extensão", ementa:"Mediação de conflitos comunitários. Práticas de acesso à justiça para populações vulneráveis. Clínica de direitos humanos. Atividades junto ao NPJ e serviços de atendimento jurídico." },
+    ]
+  },
+  5: {
+    titulo: "Quinto Período",
+    creditos: 25, ch60: 375, ch50: 450,
+    disciplinas: [
+      { cod:"63011466", nome:"Direito Civil V", cred:4, teoria:30, ead:30, ch:60, area:"Civil", ementa:"Responsabilidade civil: elementos, espécies e excludentes. Responsabilidade subjetiva e objetiva. Responsabilidade civil do Estado. Dano moral, material e estético. Responsabilidade pelo fato do produto e do serviço." },
+      { cod:"63011482", nome:"Direito Processual Civil II", cred:4, teoria:60, ead:0, ch:60, area:"Processual", ementa:"Tutelas provisórias: de urgência e de evidência. Teoria geral da prova. Meios de prova em espécie. Audiência de conciliação ou mediação. Julgamento antecipado. Saneamento e organização do processo." },
+      { cod:"63011479", nome:"Direito Processual Penal II", cred:4, teoria:60, ead:0, ch:60, area:"Processual", ementa:"Provas no processo penal. Procedimentos comuns e especiais. Nulidades. Sentença penal. Recursos em espécie. Ação rescisória penal." },
+      { cod:"63011474", nome:"Direito Penal IV", cred:4, teoria:30, ead:30, ch:60, area:"Penal", ementa:"Crimes contra a Administração Pública. Crimes contra o sistema financeiro. Crimes contra a ordem econômica. Lei de Drogas (Lei 11.343/06). Estatuto do Desarmamento. Crimes de lavagem de dinheiro." },
+      { cod:"63011456", nome:"Atividades Integradoras V", cred:1, ext:15, ch:15, area:"Extensão", ementa:"Assessoria jurídica popular. Clínicas jurídicas e serviços de atendimento à comunidade. Educação jurídica não formal. Formação cidadã e acesso ao Direito para grupos vulneráveis." },
+      { cod:"63011497", nome:"Laboratório de Prática Jurídica I – Civil", cred:4, pratica:60, ch:60, area:"Prática", ementa:"Prática forense civil: petições iniciais, contestações, recursos e peças processuais. Audiências simuladas. Elaboração de pareceres e contratos. Atendimento supervisionado.", prereq:"63011477, 63011496, 63011481" },
+      { cod:"63011502", nome:"Serviço de Assistência Jurídica I – Civil", cred:4, est:60, ch:60, area:"Prática", ementa:"Atendimento real de clientes no NPJ (Núcleo de Prática Jurídica). Elaboração de peças processuais civis supervisionadas. Audiências e diligências em juízo. Relatórios de atendimento.", prereq:"63011477, 63011496, 63011481" },
+    ]
+  },
+  6: {
+    titulo: "Sexto Período",
+    creditos: 25, ch60: 375, ch50: 450,
+    disciplinas: [
+      { cod:"63011467", nome:"Direito Civil VI", cred:4, teoria:30, ead:30, ch:60, area:"Civil", ementa:"Direito das coisas: posse e propriedade. Direitos reais sobre coisa alheia: uso, usufruto, habitação, servidão. Direito real de garantia: penhor, hipoteca e anticrese. Registro de imóveis." },
+      { cod:"63011483", nome:"Direito Processual Civil III", cred:4, teoria:60, ead:0, ch:60, area:"Processual", ementa:"Sentença e coisa julgada. Liquidação de sentença. Cumprimento de sentença: obrigações de pagar, fazer, não fazer e entregar. Processo de execução: título extrajudicial, espécies e embargos." },
+      { cod:"63011480", nome:"Direito Processual Penal III", cred:4, teoria:60, ead:0, ch:60, area:"Processual", ementa:"Execução penal (LEP). Recursos no processo penal. Ações autônomas de impugnação: habeas corpus, mandado de segurança, revisão criminal. Cooperação jurídica internacional em matéria penal." },
+      { cod:"63011507", nome:"Direito Administrativo I", cred:4, teoria:60, ead:0, ch:60, area:"Administrativo", ementa:"Conceito, objeto e fontes do Direito Administrativo. Princípios administrativos. Organização administrativa. Atos administrativos. Poderes administrativos. Serviços públicos." },
+      { cod:"63011457", nome:"Atividades Integradoras VI", cred:1, ext:15, ch:15, area:"Extensão", ementa:"Ações extensionistas em comunidades e instituições. Projetos de intervenção jurídica. Orientação jurídica em parceria com entidades públicas e privadas." },
+      { cod:"63011498", nome:"Laboratório de Prática Jurídica II – Penal", cred:4, pratica:60, ch:60, area:"Prática", ementa:"Prática forense penal: queixas-crime, denúncias, defesas preliminares, alegações finais. Habeas corpus. Recursos penais. Simulação de audiências criminais.", prereq:"63011497, 63011502, 63011477, 63011478, 63011479" },
+      { cod:"63011503", nome:"Serviço de Assistência Jurídica II – Penal", cred:4, est:60, ch:60, area:"Prática", ementa:"Atendimento penal no NPJ. Elaboração de defesas, recursos e habeas corpus supervisionados. Audiências criminais. Acompanhamento de processos penais em andamento.", prereq:"63011497, 63011502, 63011477, 63011478, 63011479" },
+    ]
+  },
+  7: {
+    titulo: "Sétimo Período",
+    creditos: 25, ch60: 375, ch50: 450,
+    disciplinas: [
+      { cod:"63011468", nome:"Direito Civil VII", cred:4, teoria:30, ead:30, ch:60, area:"Civil", ementa:"Direito das famílias: casamento, união estável, relações de parentesco, filiação, alimentos e tutela. Direito das Sucessões: herança, testamento, sucessão legítima e testamentária, inventário e partilha." },
+      { cod:"63011509", nome:"Direito Individual do Trabalho", cred:4, teoria:30, ead:30, ch:60, area:"Trabalhista", ementa:"Conceito, fontes e princípios do Direito do Trabalho. Contrato individual de trabalho. Remuneração. Jornada de trabalho. Férias. FGTS. Suspensão e interrupção. Formas de extinção do contrato. Reforma trabalhista (Lei 13.467/17)." },
+      { cod:"63011484", nome:"Direito Processual Civil IV", cred:4, teoria:60, ead:0, ch:60, area:"Processual", ementa:"Procedimentos especiais do CPC. Ação de alimentos. Ação possessória. Interdito proibitório. Ação de consignação em pagamento. Ações de família. Inventário e partilha judicial. Tutela coletiva: ACP e mandado de segurança coletivo." },
+      { cod:"63011508", nome:"Direito Administrativo II", cred:4, teoria:60, ead:0, ch:60, area:"Administrativo", ementa:"Licitações e contratos administrativos. Responsabilidade civil do Estado. Controle da Administração Pública. Improbidade administrativa. Processo administrativo. Parcerias público-privadas." },
+      { cod:"63011458", nome:"Atividades Integradoras VII", cred:1, ext:15, ch:15, area:"Extensão", ementa:"Extensão universitária em contextos de vulnerabilidade social. Projetos de educação em direitos. Clínicas jurídicas avançadas e parcerias institucionais." },
+      { cod:"63011499", nome:"Laboratório de Prática Jurídica III – Civil", cred:4, pratica:60, ch:60, area:"Prática", ementa:"Prática avançada em ações de família, herança e tutela coletiva. Elaboração de peças em procedimentos especiais. Atuação em audiências de conciliação e instrução.", prereq:"63011482, 63011483, 63011497, 63011502, 63011498, 63011503" },
+      { cod:"63011504", nome:"Serviço de Assistência Jurídica III – Civil", cred:4, est:60, ch:60, area:"Prática", ementa:"Atendimento real em matéria de família, sucessões e tutela coletiva. Elaboração supervisionada de peças processuais. Participação em audiências e mediações no NPJ.", prereq:"63011482, 63011483, 63011497, 63011502, 63011498, 63011503" },
+    ]
+  },
+  8: {
+    titulo: "Oitavo Período",
+    creditos: 25, ch60: 375, ch50: 450,
+    disciplinas: [
+      { cod:"63011485", nome:"Direito Processual Civil V", cred:4, teoria:60, ead:0, ch:60, area:"Processual", ementa:"Recursos no CPC/2015: teoria geral, pressupostos e espécies. Apelação, agravo de instrumento, agravo interno, embargos de declaração, recurso especial e extraordinário. Incidentes de resolução de demandas repetitivas. Ação rescisória." },
+      { cod:"63011512", nome:"Direito Empresarial I", cred:4, teoria:60, ead:0, ch:60, area:"Empresarial", ementa:"Teoria geral do Direito Empresarial. Empresa, estabelecimento e empresário. Registro de empresas. Sociedades empresárias: tipos, constituição e extinção. Sociedade limitada e anônima. Títulos de crédito." },
+      { cod:"63011510", nome:"Direito Coletivo do Trabalho", cred:2, teoria:30, ead:0, ch:30, area:"Trabalhista", ementa:"Organização sindical. Negociação coletiva: acordos e convenções coletivas. Conflitos coletivos de trabalho. Greve. Dissídio coletivo. Comissão de Conciliação Prévia." },
+      { cod:"63011514", nome:"Direito da Seguridade Social", cred:4, teoria:60, ead:0, ch:60, area:"Trabalhista", ementa:"Sistema de Seguridade Social: Saúde, Previdência e Assistência Social. Previdência Social: benefícios e custeio. Regime Geral e Próprios. Benefícios por incapacidade, aposentadorias e pensões. Processo previdenciário." },
+      { cod:"63011459", nome:"Atividades Integradoras VIII", cred:1, ext:15, ch:15, area:"Extensão", ementa:"Extensão em áreas de direitos trabalhistas e previdenciários. Orientação jurídica a trabalhadores informais e populações vulneráveis. Ações de educação previdenciária." },
+      { cod:"63011515", nome:"Metodologia da Pesquisa Científica", cred:2, teoria:15, ead:15, ch:30, area:"Fundamentos", ementa:"Construção do projeto de pesquisa do TCC. Métodos e referenciais teóricos. Revisão bibliográfica. Normas ABNT. Elaboração do projeto de pesquisa do Trabalho de Conclusão de Curso.", prereq:"63011487" },
+      { cod:"63011500", nome:"Laboratório de Prática Jurídica IV – Civil e Trabalhista", cred:4, pratica:60, ch:60, area:"Prática", ementa:"Prática em ações trabalhistas: reclamação trabalhista, defesa, recursos e cálculos. Prática em ações previdenciárias. Integração com procedimentos civis avançados.", prereq:"63011484, 63011509, 63011497-63011504" },
+      { cod:"63011505", nome:"Serviço de Assistência Jurídica IV – Civil e Trabalhista", cred:4, est:60, ch:60, area:"Prática", ementa:"Atendimento real em matéria trabalhista e previdenciária no NPJ. Elaboração de reclamações trabalhistas e recursos supervisionados. Audiências trabalhistas e cálculos de verbas rescisórias.", prereq:"63011484, 63011509, 63011497-63011504" },
+    ]
+  },
+  9: {
+    titulo: "Nono Período",
+    creditos: 23, ch60: 345, ch50: 414,
+    disciplinas: [
+      { cod:"63011513", nome:"Direito Empresarial II", cred:4, teoria:30, ead:30, ch:60, area:"Empresarial", ementa:"Contratos empresariais. Propriedade intelectual e industrial. Concorrência desleal e regulação antitruste. Recuperação de empresas e falência. Direito societário avançado." },
+      { cod:"63011516", nome:"Direito do Consumidor", cred:2, ext:30, ead:0, ch:30, area:"Civil", ementa:"Política Nacional das Relações de Consumo. Direitos básicos do consumidor. Responsabilidade pelo fato e vício do produto ou serviço. Práticas comerciais abusivas. Proteção contratual. Tutela coletiva do consumidor." },
+      { cod:"63011517", nome:"Direito Tributário I", cred:4, teoria:60, ead:0, ch:60, area:"Tributário", ementa:"Sistema Tributário Nacional. Competência tributária. Limitações ao poder de tributar. Teoria geral dos tributos: impostos, taxas e contribuições. Obrigação tributária. Crédito tributário e suas formas de extinção." },
+      { cod:"63011511", nome:"Direito Processual do Trabalho", cred:4, teoria:30, ead:30, ch:60, area:"Trabalhista", ementa:"Organização da Justiça do Trabalho. Reclamação trabalhista: procedimentos ordinário, sumaríssimo e sumário. Audiências. Recursos trabalhistas. Execução trabalhista. Dissídio coletivo." },
+      { cod:"63011519", nome:"Trabalho de Curso", cred:2, teoria:15, ead:15, ch:30, area:"Fundamentos", ementa:"Orientação e desenvolvimento do Trabalho de Conclusão de Curso (TCC). Elaboração do texto científico monográfico. Revisão metodológica. Normas ABNT. Entrega da versão preliminar.", prereq:"63011515" },
+      { cod:"63011460", nome:"Atividades Integradoras IX", cred:1, ext:15, ch:15, area:"Extensão", ementa:"Extensão em direito do consumidor e tributário. Orientação jurídica sobre proteção ao consumidor. Ações de educação fiscal e tributária para a comunidade." },
+      { cod:"-", nome:"Optativa I", cred:2, ead:30, ch:30, area:"Optativa", ementa:"Disciplina optativa a escolher entre: Arbitragem, Compliance, Direito Eleitoral, Educação Financeira, Empreendedorismo, Libras, Medicina Legal, Psicologia Jurídica ou Direito Penal Especial." },
+      { cod:"63011501", nome:"Laboratório de Prática Jurídica V – Trabalhista e Previdenciário", cred:2, pratica:30, ch:30, area:"Prática", ementa:"Prática avançada em processos trabalhistas e previdenciários. Cálculos de benefícios. Elaboração de defesas em ações previdenciárias. Recursos administrativos.", prereq:"63011485, 63011510, 63011514 e anteriores" },
+      { cod:"63011506", nome:"Serviço de Assistência Jurídica V – Trabalhista e Previdenciário", cred:2, est:30, ch:30, area:"Prática", ementa:"Atendimento especializado em matéria trabalhista e previdenciária no NPJ. Elaboração de peças previdenciárias supervisionadas. Audiências e recursos junto ao INSS.", prereq:"63011485, 63011510, 63011514 e anteriores" },
+    ]
+  },
+  10: {
+    titulo: "Décimo Período",
+    creditos: 18, ch60: 270, ch50: 324,
+    disciplinas: [
+      { cod:"63011520", nome:"Gestão Pública", cred:2, ext:15, ead:15, ch:30, area:"Administrativo", ementa:"Reforma do Estado e nova gestão pública. Planejamento governamental. Orçamento público e lei de responsabilidade fiscal. Controle interno e externo. Governo eletrônico e transparência pública." },
+      { cod:"63011521", nome:"Direito Agrário", cred:2, ead:30, ch:30, area:"Ambiental", ementa:"Direito agrário e fundiário. Reforma agrária. Estatuto da Terra. Imóvel rural: classificação e função social. Contratos agrários. Regularização fundiária. Direitos dos povos indígenas e quilombolas sobre a terra." },
+      { cod:"63011518", nome:"Direito Tributário II", cred:4, teoria:45, ext:15, ead:0, ch:60, area:"Tributário", ementa:"Impostos da União, dos Estados e dos Municípios: fatos geradores, bases de cálculo e contribuintes. Simples Nacional. Planejamento tributário. Processo administrativo tributário. Execução fiscal." },
+      { cod:"63011522", nome:"Direito da Criança, do Adolescente e do Idoso", cred:2, ext:15, ead:15, ch:30, area:"Civil", ementa:"Estatuto da Criança e do Adolescente (ECA). Doutrina da proteção integral. Atos infracionais e medidas socioeducativas. Estatuto do Idoso. Violência doméstica contra crianças e idosos. Políticas públicas de proteção." },
+      { cod:"63011523", nome:"Direito Processual Administrativo e Constitucional", cred:2, ead:30, ch:30, area:"Administrativo", ementa:"Processo administrativo: Lei 9.784/99. Mandado de segurança individual e coletivo. Ação popular. Ação civil pública. Arguição de descumprimento de preceito fundamental (ADPF). Controle concentrado de constitucionalidade." },
+      { cod:"63011524", nome:"Ética Profissional", cred:2, ead:30, ch:30, area:"Fundamentos", ementa:"Ética e deontologia jurídica. Estatuto da OAB e Código de Ética. Responsabilidade do advogado. Sigilo profissional. Ética na magistratura, no Ministério Público e nas demais carreiras jurídicas." },
+      { cod:"63011461", nome:"Atividades Integradoras X", cred:2, ext:30, ead:0, ch:30, area:"Extensão", ementa:"Síntese das experiências extensionistas durante o curso. Relatório final de extensão. Socialização dos projetos desenvolvidos. Avaliação do impacto das ações extensionistas na formação acadêmica e na comunidade." },
+      { cod:"-", nome:"Optativa II", cred:2, ead:30, ch:30, area:"Optativa", ementa:"Disciplina optativa a escolher entre: Arbitragem, Compliance, Direito Eleitoral, Educação Financeira, Empreendedorismo, Libras, Medicina Legal, Psicologia Jurídica ou Direito Penal Especial." },
+    ]
+  }
+};
+
+const AREA_COLORS = {
+  "Civil": { bg:"#e8f4fd", color: "#2a5fa5", border:"#c5dff5" },
+  "Penal": { bg:"#fce8e8", color: "#b94040", border:"#f0b0b0" },
+  "Constitucional": { bg:"#e8f5e9", color: "#3a7d44", border:"#b5ddb9" },
+  "Processual": { bg:"#f3e8ff", color: "#6b3fa0", border:"#d0b0f0" },
+  "Trabalhista": { bg:"#fef3e2", color: "#c2682a", border:"#f5d9aa" },
+  "Internacional": { bg:"#e0f7fa", color: "#1a7a72", border:"#a5d9dd" },
+  "Administrativo": { bg:"#f9f0ff", color: "#7b3fad", border:"#d8b0f0" },
+  "Tributário": { bg:"#fff8e1", color: "#b7860a", border:"#f5d97a" },
+  "Ambiental": { bg:"#e8fdf3", color: "#256b3c", border:"#90d4a8" },
+  "Empresarial": { bg:"#fef5f0", color: "#c0420d", border:"#f5b490" },
+  "Fundamentos": { bg:"#f5f5ff", color: "#3c3ca0", border:"#b0b0e8" },
+  "Extensão": { bg:"#f0fff4", color: "#2d6a4f", border:"#80c9a0" },
+  "Prática": { bg:"#fffbf0", color: "#856404", border:"#ffc107" },
+  "Optativa": { bg:"#f5f5f5", color: "#666", border:"#ccc" },
+};
+
+// Storage key
+const SK = 'direito_unirg_v1';
+let state = {
+  notas: {},
+  atividadesAC: [],
+  periodoAtivo: 5,
+  notasPeriodo: 5,
+};
+
+function loadState() {
+  try {
+    const s = localStorage.getItem(SK);
+    if (s) state = { ...state, ...JSON.parse(s) };
+  } catch(e) {}
+}
+function saveState() {
+  try { localStorage.setItem(SK, JSON.stringify(state)); } catch(e) {}
+}
+
+loadState();
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PAGE NAVIGATION
+// ─────────────────────────────────────────────────────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+  if (id === 'grade') renderGrade();
+  if (id === 'notas') renderNotas();
+  if (id === 'dashboard') renderDashboard();
+  if (id === 'atividades') renderAC();
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GRADE
+// ─────────────────────────────────────────────────────────────────────────────
+function renderGrade() {
+  const btns = document.getElementById('periodoBtns');
+  btns.innerHTML = '';
+  for (let i = 1; i <= 10; i++) {
+    const b = document.createElement('button');
+    b.className = 'periodo-btn' + (state.periodoAtivo === i ? ' active' : '');
+    b.innerHTML = `<span class="pnum">${i}º</span>Per.`;
+    b.onclick = () => { state.periodoAtivo = i; saveState(); renderGrade(); };
+    btns.appendChild(b);
+  }
+
+  const p = PERIODOS[state.periodoAtivo];
+  document.getElementById('currentPeriodBadge').textContent = `${state.periodoAtivo}º Período`;
+
+  // Summary
+  const s = document.getElementById('periodoSummary');
+  s.innerHTML = `
+    <div class="sum-box"><div class="sum-val">${p.creditos}</div><div class="sum-label">créditos</div></div>
+    <div class="sum-box"><div class="sum-val">${p.ch60}</div><div class="sum-label">horas (60min)</div></div>
+    <div class="sum-box"><div class="sum-val">${p.disciplinas.length}</div><div class="sum-label">disciplinas</div></div>
+  `;
+
+  // Disciplinas
+  const list = document.getElementById('discList');
+  list.innerHTML = '';
+  p.disciplinas.forEach((d, i) => {
+    const ac = AREA_COLORS[d.area] || AREA_COLORS["Fundamentos"];
+    const badges = [];
+    if (d.ch) badges.push(`<span class="badge badge-ch">⏱ ${d.ch}h</span>`);
+    if (d.cred) badges.push(`<span class="badge badge-cred">📌 ${d.cred} cr.</span>`);
+    if (d.ead) badges.push(`<span class="badge badge-ead">💻 EAD ${d.ead}h</span>`);
+    if (d.ext) badges.push(`<span class="badge badge-ext">🌱 Ext. ${d.ext}h</span>`);
+    if (d.est) badges.push(`<span class="badge badge-est">⚖️ Estágio ${d.est}h</span>`);
+
+    const div = document.createElement('div');
+    div.className = 'disc-item';
+    div.id = `disc-${state.periodoAtivo}-${i}`;
+    div.innerHTML = `
+      <div class="disc-header" onclick="toggleDisc(${state.periodoAtivo},${i})">
+        <span class="disc-code">${d.cod !== '-' ? d.cod : 'OPT'}</span>
+        <div style="flex:1">
+          <div class="disc-name">${d.nome}</div>
+          <div class="disc-badges">${badges.join('')}</div>
+        </div>
+        <span class="disc-chevron">▼</span>
+      </div>
+      <div class="disc-body">
+        <div class="ementa-label">Ementa</div>
+        <div class="ementa-text">${d.ementa}</div>
+        <span class="area-tag" style="background:${ac.bg};color:${ac.color};border:1px solid ${ac.border}">${d.area}</span>
+        ${d.prereq ? `<div class="prereq-row">⚠️ <span style="font-weight:600">Pré-requisito:</span> <span class="prereq-tag">${d.prereq}</span></div>` : ''}
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function toggleDisc(periodo, idx) {
+  const el = document.getElementById(`disc-${periodo}-${idx}`);
+  el.classList.toggle('open');
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// NOTAS
+// ─────────────────────────────────────────────────────────────────────────────
+function renderNotas() {
+  const pills = document.getElementById('notasPeriodPills');
+  pills.innerHTML = '';
+  for (let i = 1; i <= 10; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'section-pill' + (state.notasPeriodo === i ? ' active' : '');
+    btn.textContent = `${i}º Per.`;
+    btn.onclick = () => { state.notasPeriodo = i; saveState(); renderNotasList(); renderPeriodPills(); };
+    pills.appendChild(btn);
+  }
+  renderNotasList();
+}
+
+function renderPeriodPills() {
+  document.querySelectorAll('#notasPeriodPills .section-pill').forEach((b, i) => {
+    b.classList.toggle('active', i + 1 === state.notasPeriodo);
+  });
+}
+
+function renderNotasList() {
+  document.getElementById('notasCardTitle').textContent = `${state.notasPeriodo}º Período — Notas`;
+  const list = document.getElementById('notasList');
+  list.innerHTML = '';
+  const p = PERIODOS[state.notasPeriodo];
+  p.disciplinas.forEach((d) => {
+    const key = d.cod + '_' + state.notasPeriodo;
+    const nota = state.notas[key] !== undefined ? state.notas[key] : '';
+    const statusClass = nota === '' ? 'sem' : parseFloat(nota) >= 6 ? 'aprovado' : 'reprovado';
+    const row = document.createElement('div');
+    row.className = 'nota-item';
+    row.innerHTML = `
+      <div class="nota-status ${statusClass}" id="status-${key}"></div>
+      <div style="flex:1">
+        <div class="nota-name">${d.nome}</div>
+        <div class="nota-periodo" style="color:${(AREA_COLORS[d.area]||{}).color||'#666'}">${d.area} · ${d.ch || d.ext || 15}h</div>
+      </div>
+      <input class="nota-input" type="number" min="0" max="10" step="0.1" placeholder="—"
+        value="${nota}" 
+        onchange="updateNota('${key}', this.value)"
+        oninput="previewNota('${key}', this.value)">
+    `;
+    list.appendChild(row);
+  });
+}
+
+function updateNota(key, val) {
+  if (val === '' || val === null) { delete state.notas[key]; }
+  else { state.notas[key] = parseFloat(val); }
+  saveState();
+  const s = document.getElementById('status-' + key);
+  if (s) {
+    const nota = state.notas[key];
+    s.className = 'nota-status ' + (nota === undefined ? 'sem' : nota >= 6 ? 'aprovado' : 'reprovado');
+  }
+}
+
+function previewNota(key, val) {
+  updateNota(key, val);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ATIVIDADES COMPLEMENTARES
+// ─────────────────────────────────────────────────────────────────────────────
+function adicionarAC() {
+  const nome = document.getElementById('acNome').value.trim();
+  const grupo = document.getElementById('acGrupo').value;
+  const horas = parseFloat(document.getElementById('acHoras').value);
+  const data = document.getElementById('acData').value.trim();
+  if (!nome || !grupo || !horas || horas <= 0) { showNotif('Preencha todos os campos!'); return; }
+  state.atividadesAC.push({ nome, grupo, horas, data, id: Date.now() });
+  saveState();
+  document.getElementById('acNome').value = '';
+  document.getElementById('acGrupo').value = '';
+  document.getElementById('acHoras').value = '';
+  document.getElementById('acData').value = '';
+  renderAC();
+  showNotif('Atividade adicionada!');
+}
+
+const AC_ICONS = { Ensino:'📖', Pesquisa:'🔬', Extensão:'🌱', Estágio:'⚖️', Cultural:'🎭' };
+
+function renderAC() {
+  const total = state.atividadesAC.reduce((s, a) => s + a.horas, 0);
+  const exigido = 235;
+  const pct = Math.min(100, (total / exigido) * 100);
+  const faltando = Math.max(0, exigido - total);
+
+  document.getElementById('acCircle').style.setProperty('--pct', pct.toFixed(1) + '%');
+  document.getElementById('acPctVal').textContent = pct.toFixed(0) + '%';
+  document.getElementById('acHorasCumpridas').textContent = total;
+  document.getElementById('acHorasFaltando').textContent = faltando;
+  document.getElementById('acCountBadge').textContent = state.atividadesAC.length + ' registros';
+
+  const list = document.getElementById('acList');
+  if (state.atividadesAC.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:20px;color:var(--ink-soft);font-size:13px">Nenhuma atividade registrada ainda.</div>';
+    return;
+  }
+  list.innerHTML = '';
+  [...state.atividadesAC].reverse().forEach(a => {
+    const row = document.createElement('div');
+    row.className = 'ac-list-item';
+    row.innerHTML = `
+      <div class="ac-list-icon">${AC_ICONS[a.grupo] || '📝'}</div>
+      <div style="flex:1">
+        <div class="ac-list-name">${a.nome}</div>
+        <div style="font-size:10px;color:var(--ink-soft)">${a.grupo}${a.data ? ' · ' + a.data : ''}</div>
+      </div>
+      <div class="ac-list-h">+${a.horas}h</div>
+      <div class="ac-del" onclick="removerAC(${a.id})">🗑</div>
+    `;
+    list.appendChild(row);
+  });
+}
+
+function removerAC(id) {
+  state.atividadesAC = state.atividadesAC.filter(a => a.id !== id);
+  saveState();
+  renderAC();
+  showNotif('Atividade removida.');
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// DASHBOARD
+// ─────────────────────────────────────────────────────────────────────────────
+function calcStats() {
+  let notas = [], aprovadas = 0, reprovadas = 0, semNota = 0;
+  let areaTotals = {};
+
+  for (let p = 1; p <= 10; p++) {
+    PERIODOS[p].disciplinas.forEach(d => {
+      const key = d.cod + '_' + p;
+      const nota = state.notas[key];
+      if (nota !== undefined) {
+        notas.push(nota);
+        if (nota >= 6) aprovadas++; else reprovadas++;
+        if (!areaTotals[d.area]) areaTotals[d.area] = { sum: 0, count: 0 };
+        areaTotals[d.area].sum += nota;
+        areaTotals[d.area].count++;
+      } else {
+        semNota++;
+      }
+    });
+  }
+
+  const media = notas.length > 0 ? notas.reduce((a, b) => a + b, 0) / notas.length : 0;
+  const acTotal = state.atividadesAC.reduce((s, a) => s + a.horas, 0);
+
+  // Por período
+  let periodoMedia = {};
+  for (let p = 1; p <= 10; p++) {
+    let pnotas = [];
+    PERIODOS[p].disciplinas.forEach(d => {
+      const nota = state.notas[d.cod + '_' + p];
+      if (nota !== undefined) pnotas.push(nota);
+    });
+    periodoMedia[p] = pnotas.length > 0 ? pnotas.reduce((a,b) => a+b, 0) / pnotas.length : null;
+  }
+
+  return { media, aprovadas, reprovadas, semNota, areaTotals, periodoMedia, acTotal, totalNotas: notas.length };
+}
+
+function renderDashboard() {
+  const { media, aprovadas, reprovadas, semNota, areaTotals, periodoMedia, acTotal, totalNotas } = calcStats();
+  const acPct = Math.min(100, (acTotal / 235) * 100);
+
+  const mediaColor = media >= 7 ? '#3a7d44' : media >= 6 ? '#b7860a' : media > 0 ? '#b94040' : '#666';
+
+  document.getElementById('dashStats').innerHTML = `
+    <div class="stat-card">
+      <div class="stat-val" style="color:${mediaColor}">${media > 0 ? media.toFixed(1) : '—'}</div>
+      <div class="stat-label">Média Geral</div>
+      <div class="stat-sub">${totalNotas} disciplinas avaliadas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" style="color:var(--green)">${aprovadas}</div>
+      <div class="stat-label">Aprovações</div>
+      <div class="stat-sub" style="color:var(--red)">${reprovadas} reprovação(ões)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" style="color:var(--gold)">${acTotal}</div>
+      <div class="stat-label">Horas AC</div>
+      <div class="stat-sub">${acPct.toFixed(0)}% de 235h exigidas</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${acPct}%;background:var(--gold)"></div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" style="color:var(--blue)">${semNota}</div>
+      <div class="stat-label">Sem Nota</div>
+      <div class="stat-sub">disciplinas pendentes</div>
+    </div>
+  `;
+
+  // Gráfico por período
+  const pChart = document.getElementById('dashPeriodoChart');
+  pChart.innerHTML = '';
+  for (let p = 1; p <= 10; p++) {
+    const m = periodoMedia[p];
+    const hasDisciplinas = PERIODOS[p].disciplinas.some(d => state.notas[d.cod + '_' + p] !== undefined);
+    const pct = m !== null ? (m / 10 * 100) : 0;
+    const color = m === null ? '#ccc' : m >= 7 ? '#3a7d44' : m >= 6 ? '#b7860a' : '#b94040';
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `
+      <div class="bar-label">${p}º Período</div>
+      <div class="bar-track">
+        ${m !== null ? `<div class="bar-fill" style="width:${pct}%;background:${color}"><span class="bar-fill-val">${m.toFixed(1)}</span></div>` 
+          : `<div class="bar-fill" style="width:0%"></div><span class="bar-empty-val">sem dados</span>`}
+      </div>
+    `;
+    pChart.appendChild(row);
+  }
+
+  // Gráfico por área
+  const aChart = document.getElementById('dashAreaChart');
+  aChart.innerHTML = '';
+  const areas = Object.entries(areaTotals).sort((a,b) => b[1].count - a[1].count);
+  if (areas.length === 0) {
+    aChart.innerHTML = '<div style="text-align:center;padding:20px;color:var(--ink-soft);font-size:13px">Nenhuma nota registrada ainda.</div>';
+  } else {
+    areas.forEach(([area, {sum, count}]) => {
+      const m = sum / count;
+      const pct = m / 10 * 100;
+      const ac = AREA_COLORS[area] || {};
+      const row = document.createElement('div');
+      row.className = 'bar-row';
+      row.innerHTML = `
+        <div class="bar-label" style="font-size:10px;line-height:1.3">${area}<br><span style="color:var(--ink-soft);font-size:9px">${count} disc.</span></div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${pct}%;background:${ac.color||'#999'}">
+            <span class="bar-fill-val">${m.toFixed(1)}</span>
+          </div>
+        </div>
+      `;
+      aChart.appendChild(row);
+    });
+  }
+
+  // Progresso geral
+  let totalDisc = 0, withNota = 0;
+  for (let p = 1; p <= 10; p++) {
+    totalDisc += PERIODOS[p].disciplinas.length;
+    PERIODOS[p].disciplinas.forEach(d => { if (state.notas[d.cod + '_' + p] !== undefined) withNota++; });
+  }
+  const progPct = (withNota / totalDisc * 100).toFixed(0);
+  document.getElementById('dashProgress').innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px">
+      <span style="color:var(--ink-soft)">Disciplinas com nota registrada</span>
+      <span style="font-weight:700">${withNota}/${totalDisc}</span>
+    </div>
+    <div class="progress-bar-wrap" style="height:12px">
+      <div class="progress-bar-fill" style="width:${progPct}%;background:var(--blue)"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;margin-top:4px;color:var(--ink-soft)">
+      <span>0%</span><span style="font-weight:600;color:var(--blue)">${progPct}% concluído</span><span>100%</span>
+    </div>
+    <div style="margin-top:16px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px">
+        <span style="color:var(--ink-soft)">Atividades Complementares</span>
+        <span style="font-weight:700">${acTotal}h / 235h</span>
+      </div>
+      <div class="progress-bar-wrap" style="height:12px">
+        <div class="progress-bar-fill" style="width:${acPct.toFixed(0)}%;background:var(--gold)"></div>
+      </div>
+    </div>
+  `;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// NOTIFICATION
+// ─────────────────────────────────────────────────────────────────────────────
+function showNotif(msg) {
+  const n = document.getElementById('notif');
+  n.textContent = msg;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 2500);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────────────────────────────────
+renderGrade();
+</script>
+</body>
+</html>
